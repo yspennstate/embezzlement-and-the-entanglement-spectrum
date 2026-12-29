@@ -1,0 +1,55 @@
+mode check, two grids:
+0.002 0.9999999999999998 [0.05267091035791227, 0.029350074177387775, 0.07312937549643783]
+0.001 1.0 [0.052753511306960266, 0.029356901257169943, 0.07315303192825306]
+chain L     4 var 0.9857 mu (0.5, 0.5) err 0.105148 err*8var/S^2 1.7259 bound/err 0.3434
+chain L     4 var 0.9857 mu (0.7, 0.3) err 0.056099 err*8var/S^2 1.1856 bound/err 0.5039
+chain L     4 var 0.9857 mu (0.5, 0.3, 0.2) err 0.122437 err*8var/S^2 0.9107 bound/err 0.5078
+chain L     8 var 1.2263 mu (0.5, 0.5) err 0.085548 err*8var/S^2 1.7468 bound/err 0.3673
+chain L     8 var 1.2263 mu (0.7, 0.3) err 0.046474 err*8var/S^2 1.2218 bound/err 0.5292
+chain L     8 var 1.2263 mu (0.5, 0.3, 0.2) err 0.107409 err*8var/S^2 0.9939 bound/err 0.5179
+chain L    16 var 1.4584 mu (0.5, 0.5) err 0.071638 err*8var/S^2 1.7397 bound/err 0.3901
+chain L    16 var 1.4584 mu (0.7, 0.3) err 0.040508 err*8var/S^2 1.2666 bound/err 0.5398
+chain L    16 var 1.4584 mu (0.5, 0.3, 0.2) err 0.096280 err*8var/S^2 1.0596 bound/err 0.5248
+chain L    32 var 1.6897 mu (0.5, 0.5) err 0.061059 err*8var/S^2 1.7179 bound/err 0.4125
+chain L    32 var 1.6897 mu (0.7, 0.3) err 0.035080 err*8var/S^2 1.2708 bound/err 0.5615
+chain L    32 var 1.6897 mu (0.5, 0.3, 0.2) err 0.083222 err*8var/S^2 1.0611 bound/err 0.5567
+chain L    64 var 1.9208 mu (0.5, 0.5) err 0.052754 err*8var/S^2 1.6873 bound/err 0.4346
+chain L    64 var 1.9208 mu (0.7, 0.3) err 0.029357 err*8var/S^2 1.2089 bound/err 0.6106
+chain L    64 var 1.9208 mu (0.5, 0.3, 0.2) err 0.073153 err*8var/S^2 1.0603 bound/err 0.5849
+chain L   128 var 2.1519 mu (0.5, 0.5) err 0.046109 err*8var/S^2 1.6521 bound/err 0.4565
+chain L   128 var 2.1519 mu (0.7, 0.3) err 0.025277 err*8var/S^2 1.1661 bound/err 0.6508
+chain L   128 var 2.1519 mu (0.5, 0.3, 0.2) err 0.065353 err*8var/S^2 1.0612 bound/err 0.6084
+chain L   256 var 2.3830 mu (0.5, 0.5) err 0.040703 err*8var/S^2 1.6150 bound/err 0.4780
+chain L   256 var 2.3830 mu (0.7, 0.3) err 0.022191 err*8var/S^2 1.1337 bound/err 0.6850
+chain L   256 var 2.3830 mu (0.5, 0.3, 0.2) err 0.059191 err*8var/S^2 1.0643 bound/err 0.6274
+chain L   512 var 2.6140 mu (0.5, 0.5) err 0.036284 err*8var/S^2 1.5793 bound/err 0.4985
+chain L   512 var 2.6140 mu (0.7, 0.3) err 0.019931 err*8var/S^2 1.1169 bound/err 0.7089
+chain L   512 var 2.6140 mu (0.5, 0.3, 0.2) err 0.054283 err*8var/S^2 1.0707 bound/err 0.6419
+chain L  1024 var 2.8451 mu (0.5, 0.5) err 0.032569 err*8var/S^2 1.5429 bound/err 0.5190
+chain L  1024 var 2.8451 mu (0.7, 0.3) err 0.018276 err*8var/S^2 1.1147 bound/err 0.7222
+chain L  1024 var 2.8451 mu (0.5, 0.3, 0.2) err 0.050299 err*8var/S^2 1.0798 bound/err 0.6526
+equal spacing W    5 var 1.667 mu (0.5, 0.5) err 0.068539 err*8var/S^2 1.9021 bound/err 0.3700
+equal spacing W    5 var 1.667 mu (0.7, 0.3) err 0.036760 err*8var/S^2 1.3135 bound/err 0.5395
+equal spacing W    5 var 1.667 mu (0.5, 0.3, 0.2) err 0.087537 err*8var/S^2 1.1009 bound/err 0.5323
+equal spacing W   10 var 3.333 mu (0.5, 0.5) err 0.029125 err*8var/S^2 1.6165 bound/err 0.5098
+equal spacing W   10 var 3.333 mu (0.7, 0.3) err 0.016606 err*8var/S^2 1.1867 bound/err 0.6979
+equal spacing W   10 var 3.333 mu (0.5, 0.3, 0.2) err 0.044715 err*8var/S^2 1.1247 bound/err 0.6541
+equal spacing W   20 var 6.667 mu (0.5, 0.5) err 0.011426 err*8var/S^2 1.2683 bound/err 0.7114
+equal spacing W   20 var 6.667 mu (0.7, 0.3) err 0.007891 err*8var/S^2 1.1278 bound/err 0.8025
+equal spacing W   20 var 6.667 mu (0.5, 0.3, 0.2) err 0.021326 err*8var/S^2 1.0728 bound/err 0.7882
+equal spacing W   40 var 13.333 mu (0.5, 0.5) err 0.005008 err*8var/S^2 1.1119 bound/err 0.8528
+equal spacing W   40 var 13.333 mu (0.7, 0.3) err 0.003807 err*8var/S^2 1.0881 bound/err 0.8729
+equal spacing W   40 var 13.333 mu (0.5, 0.3, 0.2) err 0.010319 err*8var/S^2 1.0382 bound/err 0.8819
+equal spacing W   80 var 26.667 mu (0.5, 0.5) err 0.002374 err*8var/S^2 1.0539 bound/err 0.9235
+equal spacing W   80 var 26.667 mu (0.7, 0.3) err 0.001820 err*8var/S^2 1.0406 bound/err 0.9362
+equal spacing W   80 var 26.667 mu (0.5, 0.3, 0.2) err 0.005066 err*8var/S^2 1.0194 bound/err 0.9375
+equal spacing W  160 var 53.333 mu (0.5, 0.5) err 0.001156 err*8var/S^2 1.0267 bound/err 0.9608
+equal spacing W  160 var 53.333 mu (0.7, 0.3) err 0.000891 err*8var/S^2 1.0189 bound/err 0.9686
+equal spacing W  160 var 53.333 mu (0.5, 0.3, 0.2) err 0.002508 err*8var/S^2 1.0094 bound/err 0.9682
+equal spacing W  320 var 106.667 mu (0.5, 0.5) err 0.000571 err*8var/S^2 1.0133 bound/err 0.9802
+equal spacing W  320 var 106.667 mu (0.7, 0.3) err 0.000443 err*8var/S^2 1.0123 bound/err 0.9813
+equal spacing W  320 var 106.667 mu (0.5, 0.3, 0.2) err 0.001249 err*8var/S^2 1.0050 bound/err 0.9836
+equal spacing W  640 var 213.333 mu (0.5, 0.5) err 0.000283 err*8var/S^2 1.0066 bound/err 0.9900
+equal spacing W  640 var 213.333 mu (0.7, 0.3) err 0.000220 err*8var/S^2 1.0058 bound/err 0.9909
+equal spacing W  640 var 213.333 mu (0.5, 0.3, 0.2) err 0.000623 err*8var/S^2 1.0025 bound/err 0.9918
+exit 0

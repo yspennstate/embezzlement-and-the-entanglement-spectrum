@@ -1,0 +1,10 @@
+largest variance of one pair 0.4392 at 0.917
+three angles (0.88, 0.92, 0.95) [0.4192, 0.439, 0.4118] one angle 0.917
+pairs  3 three: err 0.10742 var 1.270 S^2/(8var) 0.04729 bound 0.00804 | one angle: err 0.14300 | one free bell pair per copy: err 0.29289
+pairs  6 three: err 0.08609 var 2.540 S^2/(8var) 0.02364 bound 0.00586 | one angle: err 0.13236 | one free bell pair per copy: err 0.29289
+pairs  9 three: err 0.07117 var 3.810 S^2/(8var) 0.01576 bound 0.00474 | one angle: err 0.13010 | one free bell pair per copy: err 0.29289
+pairs 12 three: err 0.05986 var 5.080 S^2/(8var) 0.01182 bound 0.00403 | one angle: err 0.12956 | one free bell pair per copy: err 0.29289
+pairs 15 three: err 0.05075 var 6.350 S^2/(8var) 0.00946 bound 0.00353 | one angle: err 0.12943 | one free bell pair per copy: err 0.29289
+pairs 18 three: err 0.04299 var 7.620 S^2/(8var) 0.00788 bound 0.00315 | one angle: err 0.12939 | one free bell pair per copy: err 0.29289
+pairs 21 three: err 0.03624 var 8.890 S^2/(8var) 0.00676 bound 0.00285 | one angle: err 0.12937 | one free bell pair per copy: err 0.29289
+exit 0

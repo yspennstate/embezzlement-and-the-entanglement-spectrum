@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.000,4.682) -- (9.000,2.003);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.000,4.145) -- (9.000,-1.212);
+\end{scope}
+\draw[fill=white] (1.200,4.486) circle (0.075);
+\draw[fill=white] (3.006,3.782) circle (0.075);
+\draw[fill=white] (4.812,3.242) circle (0.075);
+\draw[fill=white] (6.619,2.710) circle (0.075);
+\draw[fill=white] (8.425,2.174) circle (0.075);
+\draw[fill=white] (1.200,3.563) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.006,3.332) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.812,3.324) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.619,3.324) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (8.425,3.324) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (0.297,4.168) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.200,3.731) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.103,3.150) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.006,2.502) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.909,1.892) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.438,1.556) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw (1.200,0.000) -- +(0,0.1); \node[below] at (1.200,0.000) {$10$};
+\draw (4.200,0.000) -- +(0,0.1); \node[below] at (4.200,0.000) {$100$};
+\draw (7.200,0.000) -- +(0,0.1); \node[below] at (7.200,0.000) {$1000$};
+\draw (0.000,4.286) -- +(0.1,0); \node[left] at (0.000,4.286) {$10^{-1}$};
+\draw (0.000,2.500) -- +(0.1,0); \node[left] at (0.000,2.500) {$10^{-2}$};
+\draw (0.000,0.714) -- +(0.1,0); \node[left] at (0.000,0.714) {$10^{-3}$};
+\node[below] at (4.50,-0.5) {$N$};
+\node[rotate=90] at (-1.05,2.50) {$1-F$};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+-1.0 3 sigma2/boundary 0.3286 tracenorm/boundary 0.3127 sum|P|/boundary 1.475 bound ok True
+-1.0 5 sigma2/boundary 0.3613 tracenorm/boundary 0.3287 sum|P|/boundary 1.607 bound ok True
+-1.0 7 sigma2/boundary 0.3741 tracenorm/boundary 0.3346 sum|P|/boundary 1.659 bound ok True
+-1.0 9 sigma2/boundary 0.3811 tracenorm/boundary 0.3377 sum|P|/boundary 1.685 bound ok True
+-1.0 11 sigma2/boundary 0.3856 tracenorm/boundary 0.3397 sum|P|/boundary 1.701 bound ok True
+-3.0 3 sigma2/boundary 0.2925 tracenorm/boundary 0.1422 sum|P|/boundary 0.603 bound ok True
+-3.0 5 sigma2/boundary 0.3187 tracenorm/boundary 0.1563 sum|P|/boundary 0.676 bound ok True
+-3.0 7 sigma2/boundary 0.3297 tracenorm/boundary 0.1622 sum|P|/boundary 0.706 bound ok True
+-3.0 9 sigma2/boundary 0.3358 tracenorm/boundary 0.1655 sum|P|/boundary 0.721 bound ok True
+-3.0 11 sigma2/boundary 0.3397 tracenorm/boundary 0.1676 sum|P|/boundary 0.730 bound ok True

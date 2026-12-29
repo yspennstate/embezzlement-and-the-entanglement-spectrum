@@ -1,0 +1,783 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Embezzlement of entanglement and the variance of the entanglement spectrum},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\R}{\mathbb R}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter
+\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}
+\makeatother
+\title[Embezzlement and the entanglement spectrum]{Embezzlement of entanglement and the variance of the entanglement spectrum}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\subjclass[2020]{Primary 81P40; Secondary 47B35, 60F05, 81T40, 94A17}
+\keywords{Embezzlement of entanglement, capacity of entanglement, entanglement spectrum, free fermions, Toeplitz determinants, conformal field theory}
+
+\date{December 29, 2026}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+A shared entangled state can be used to create a second entangled state without communication, while it is itself returned almost unchanged. We show that the error is governed by the variance $\sigma^2$ of the entanglement spectrum of the shared state. For a target of entropy $S$ it is at least $S^2/(8(\sigma+C)^2)$ for every shared state, with a constant $C$ that depends on the target. For many copies of a generic state this is known to be the exact leading order. We prove the same for a block of $\ell$ sites of a free fermion chain, where the error is asymptotic to $3S^2/(8\ln\ell)$, and for the entanglement spectra of conformal field theory, where it determines the central charge. For $n$ entangled pairs of qubits we find the smallest error to leading order. Random states and ground states of gapped chains have narrow spectra and are useless for embezzlement.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question} Alice and Bob share a pure state $\xi$ with squared Schmidt coefficients $p_1\ge p_2\ge\cdots$. They want a second state $\varphi=\sum_j\sqrt{\mu_j}\,\ket{jj}$, they do not communicate, and they want to keep $\xi$. The best overlap they can reach is
+\begin{equation}\label{eq:F}
+F(\xi)=\max_{U,V}\bigl|\langle\xi\otimes\varphi,(U\otimes V)\,\xi\otimes\ket{11}\rangle\bigr| ,
+\end{equation}
+where $U$ and $V$ are unitaries of Alice and of Bob. Van Dam and Hayden~\cite{vDH03} found states $\xi$ of Schmidt rank $n$ for which $1-F(\xi)\to0$ as $n\to\infty$, and called this embezzlement. Van Luijk, Stottmeister, Werner and Wilming showed that relativistic quantum fields can embezzle every state~\cite{vLSWW24b}, and that this is a property of the type of the local algebras~\cite{vLSWW24}. Critical free fermion chains can embezzle as well~\cite{vLSW24}. These are statements about infinite systems. How large is the error $1-F(\xi)$ for a finite one? For free fermions Kera, van Luijk, Stottmeister and Wilming~\cite{KvLSW25} prove an upper bound that decreases like a power of $1/\ln\ell$ for a chain of length $\ell$, and remark that the convergence is very slow.
+
+We show that the error is governed by one number. It is the variance of the entanglement spectrum,
+\begin{equation}\label{eq:sigma}
+\sigma^2(\xi)=\sum_ip_i\ln^2p_i-\Bigl(\sum_ip_i\ln p_i\Bigr)^2 .
+\end{equation}
+\phantomsection\label{def:mu}This number is called the capacity of entanglement~\cite{YQ10,dBJK19}. It is to the entropy what the heat capacity is to the thermal entropy. Let $S=-\sum_j\mu_j\ln\mu_j$ be the entropy of the target and $V=\sum_j\mu_j\ln^2\mu_j-S^2$ its variance.
+
+\begin{thm}\label{thm:lower}
+For every shared state $\xi$ and every target $\varphi$ with finite $\sigma=\sigma(\xi)$, $S$ and $V$,
+\begin{equation}\label{eq:lower}
+1-F(\xi)\ \ge\ \frac{S^2}{8(\sigma+C_\varphi)^2} ,\qquad C_\varphi=\tfrac12\bigl(\sqrt V+S\bigr)+1.26 .
+\end{equation}
+\end{thm}
+
+So a state with a large entropy is of no use for embezzlement if its spectrum is narrow. The bound has the form of the Cram\'er--Rao inequality, and Figure~\ref{fig:shift} explains why. A pair with the level $-\ln p_i$ is turned into pairs with the levels $-\ln p_i-\ln\mu_j$, which are higher by $S$ on average. To hide this shift the distribution of the levels has to be wide and smooth. Among the densities with variance $\sigma^2$ the Gaussian has the least Fisher information, $1/\sigma^2$, and for a Gaussian the cost of a shift by $S$ is $S^2/(8\sigma^2)$. For sequences of states with $\sigma\to\infty$ the leading term $S^2/(8\sigma^2)$ is in~\cite[Proposition~5.4]{Sh26b}. Theorem~\ref{thm:lower} holds for each single state, with an explicit constant.
+
+The bound is reached to leading order by the states that one meets in physics.
+
+\begin{thm}\label{thm:copies}
+Let $k\ge4$. For Lebesgue almost every probability vector $(\lambda_1,\dots,\lambda_k)$ the following holds. Let $\psi$ be a state with the squared Schmidt coefficients $\lambda_i$, and let $v$ be the variance of its entanglement spectrum. Then for every target of finite rank
+\begin{equation}\label{eq:copies}
+1-F\bigl(\psi^{\otimes N}\bigr)=\bigl(1+o(1)\bigr)\,\frac{S^2}{8Nv}\qquad(N\to\infty) .
+\end{equation}
+\end{thm}
+
+This is~\cite[Theorem~5.1(b)]{Sh26b}, which was proved there with an Edgeworth expansion and for conversions between any two targets of finite rank. We give a second proof, from the criterion that we also use for the other spectra. So nothing special has to be prepared. Many copies of one generic state embezzle every state of finite rank, and the error times the number of copies tends to $S^2/(8v)$. This agrees with the theory of factors. For generic $\lambda$ the infinite tensor product is of type III$_1$~\cite{AW68}, and these are the universal embezzlers of~\cite{vLSWW24}. For $k=2$ the levels lie on a lattice. Then the error does not tend to zero for a generic target~\cite[Theorem~5.1(a)]{Sh26b}, although it does if classical communication is allowed~\cite{Sie26}, and for the special targets that can be embezzled it is of the order $1/\sqrt N$ and not $1/N$. We compute the constant in Proposition~\ref{prop:lattice}. For $k=3$ the error is still of order $1/N$ in our computations, but the constant is larger (Section~\ref{sec:num}).
+
+The same proof gives the best use of $n$ entangled pairs of qubits. A pair $\sqrt\lambda\,\ket{00}+\sqrt{1-\lambda}\,\ket{11}$ has the variance $\lambda(1-\lambda)\ln^2\frac\lambda{1-\lambda}$. The maximum $v_2$ of this function is $0.4392$, attained for $\lambda=0.917$. For a maximally entangled pair the variance is zero.
+
+\begin{cor}\label{cor:qubits}
+Let $e_n(\varphi)$ be the smallest error $1-F(\xi)$ among all $\xi$ that are products of $n$ pure states of two qubits. For every target of finite rank with $S>0$
+\[
+\lim_{n\to\infty}n\,e_n(\varphi)=\frac{S^2}{8v_2} .
+\]
+\end{cor}
+
+\begin{thm}\label{thm:chain}
+Let $\xi_\ell$ be the ground state of free fermions with nearest neighbour hopping on $\mathbb Z$ and Fermi momentum $k_F\in(0,\pi)$, shared between a block of $\ell$ sites and the rest. Then for every target of finite rank
+\begin{equation}\label{eq:chain}
+1-F(\xi_\ell)=\Bigl(\frac38+o(1)\Bigr)\frac{S^2}{\ln\ell}\qquad(\ell\to\infty) .
+\end{equation}
+\end{thm}
+
+The constant does not depend on the filling. Under the Jordan--Wigner transformation this is also a statement on the XX spin chain in a transverse field. For other critical systems the entanglement spectrum of an interval is given in conformal field theory by a partition function on a strip of width $W$, with $W=2\ln(\ell/a)$ for an interval of length $\ell$ in an infinite system with a cutoff $a$~\cite{CT16}. We call such a state a conformal entanglement spectrum of width $W$; the definition is in Section~\ref{sec:cft}.
+
+\begin{thm}\label{thm:cft}
+For the conformal entanglement spectra $\xi_W$ of central charge $c$ and every target of finite rank
+\begin{equation}\label{eq:cft}
+1-F(\xi_W)=\bigl(1+o(1)\bigr)\frac{3S^2}{4cW}\qquad(W\to\infty) .
+\end{equation}
+For $W=2\ln(\ell/a)$ the leading term is $3S^2/(8c\ln\ell)$.
+\end{thm}
+
+So the central charge can be read off from the best fidelity of embezzlement. The theorems follow from a general criterion on the numbers $\sum_ip_i^z$ for complex $z$ near the line $\operatorname{Re}z=1$ (Theorem~\ref{thm:crit}), that is, on the R\'enyi entropies with complex index.
+
+Theorem~\ref{thm:lower} also gives limits for states that do not reach it.
+
+\begin{cor}\label{cor:limits}
+Let $S$ and $V$ be finite.
+
+\textup{(i)} If $\xi$ has Schmidt rank $n$, then $1-F(\xi)\ge S^2/(2(\ln n+C)^2)$, where $C$ depends on $\varphi$.
+
+\textup{(ii)} Let $\xi$ be a uniformly random state of two systems of dimension $n$. For every target with $S>0$ there is a $\kappa>0$ such that $1-F(\xi)\ge\kappa$ with probability at least $0.99$, for every $n$.
+
+\textup{(iii)} Let $\xi=Z^{-1/2}\sum_ie^{-E_i/2T}\ket{ii}$ be the thermofield double state of a system with the energies $E_i$, at the temperature $T$, and let $c_T$ be its heat capacity with $k_B=1$. Then $1-F(\xi)\ge S^2/(8(\sqrt{c_T}+C_\varphi)^2)$.
+
+\textup{(iv)} Let $\xi$ be the ground state of an open chain of spins with a local Hamiltonian, nondegenerate and with a spectral gap, shared between the two sides of a cut. For every target with $S>0$ there is a $\kappa>0$, which depends on $\varphi$, on the gap, on the dimension of a spin and on the norm of the local terms but not on the length of the chain, such that $1-F(\xi)\ge\kappa$.
+
+\textup{(v)} Let $d\ge2$. On the cylinder $\mathbb Z\times(\mathbb Z/\ell)^{d-1}$ there is a translation invariant Hamiltonian with terms on neighbouring sites, a unique ground state and the spectral gap $1$, such that the ground state, shared between the two halves of the cylinder, has the error $(1+o(1))S^2/(8v\ell^{d-1})$ as $\ell\to\infty$ for every target of finite rank, with a constant $v>0$. A projected entangled pair state of bond dimension $D$ has at least the error $S^2/(2(\ell^{d-1}\ln D+C)^2)$ for the same cut.
+\end{cor}
+
+In (i) the best state of rank $n$ has the error $(1+o(1))\pi^2S^2/(2\ln^2n)$~\cite{Sh26a}, so the bound has the right order. In (ii) the entropy is close to its maximum~\cite{Page93}, but all the levels are close to $\ln n$. For the eternal black hole in anti-de Sitter space of dimension $d+1$, whose dual state is a thermofield double state~\cite{Mal03}, \phantomsection\label{def:BH}the heat capacity at high temperature is $(d-1)S_{\mathrm{BH}}$ in terms of the entropy $S_{\mathrm{BH}}$. So two observers on the two sides cannot embezzle a state of entropy $S$ with an error below about $S^2/(8(d-1)S_{\mathrm{BH}})$. Part (iv) and Theorem~\ref{thm:chain} separate gapped from critical chains: with a gap the error stays away from zero for every length, and for critical free fermions it tends to zero like $1/\ln\ell$. By (v) this is special to one dimension. In higher dimension the boundary of a region can hold many independent pairs, and a gap does not prevent embezzlement. For gapped free fermions in any dimension the error is at least of the order of the inverse of the size of the boundary, and this order is attained (Proposition~\ref{prop:gapped}).
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_shift.tex}
+\caption{The distribution of the levels $-\ln p$ for the shared state (solid) and for the shared state together with a target of entropy $S$ (dashed). Local unitaries cannot change the levels. They can only pair the levels of one state with those of the other, and the best pairing is the one in increasing order. Its cost is the cost of a shift by $S$.}
+\label{fig:shift}
+\end{figure}
+
+\subsection*{What was known} The best overlap for a given spectrum is known~\cite{VJN00}, and the leading order of the smallest error with rank $n$ is $\pi^2S^2/(2\ln^2n)$ \cite{Sh26a,Sh26c}. Leung and Wang~\cite{LW14} and Zanoni, Theurer and Gour~\cite{ZTG24} describe the sequences of states that embezzle all targets, without rates. With classical communication the criterion is that the largest weight of the levels with ranks between $l$ and $2l$ tends to zero~\cite{ZTG24}. Sierant~\cite{Sie26} deduces from it that critical chains and the copies of any state with unequal Schmidt coefficients embezzle all targets in this setting, and that random states do not. Zhang, Liu and Chen~\cite{ZLC26} show that the fluctuations of a conserved charge make embezzlement possible. The capacity of entanglement is compared with the power to embezzle in~\cite{KOP26,AST26}, for states produced by unitary dynamics. Boes, Ng and Wilming~\cite{BNW22} use the variance of the spectrum in necessary and in sufficient conditions for approximate transitions between states. The capacity of entanglement of a conformal field theory equals its entropy at leading order~\cite{dBJK19}, and for free fermions the entropy is a sum over the cumulants of the particle number~\cite{KL09}. For copies and for sequences with $\sigma\to\infty$ the leading order is in~\cite{Sh26b}, where the rate for a critical chain is posed as a problem \cite[Section~11]{Sh26b}. New here are the bound of Theorem~\ref{thm:lower} for a single state, Corollary~\ref{cor:qubits}, the exact leading order for free fermions and for conformal spectra (Theorems~\ref{thm:chain} and~\ref{thm:cft}), and the criterion behind them.
+
+\subsection*{The proofs} For Theorem~\ref{thm:lower} we compare $\xi\otimes\varphi$ and $\xi$ by a formula for the difference of two entropies in terms of the vector halfway between the two amplitude vectors (Section~\ref{sec:lower}). For the upper bounds we need the number of levels below $t$ with a relative error much smaller than $1/\sigma$, for all $t$ that matter. We tilt the distribution so that $t$ becomes its mean, and then use the majorants of Graham and Vaaler~\cite{GV81} (Section~\ref{sec:crit}). For copies the condition of the criterion is a statement on simultaneous approximation of two real numbers by rationals (Section~\ref{sec:copies}). For free fermions we need that the single particle levels of the block have no gaps much larger than $1/\ln\ell$. This follows from the asymptotics of Deift, Its and Krasovsky~\cite{DIK11} for Toeplitz determinants and orthogonal polynomials (Section~\ref{sec:chain}). For conformal spectra it follows from modular invariance (Section~\ref{sec:cft}). Section~\ref{sec:num} contains numbers, Section~\ref{sec:exp} experiments that could test the results, and Section~\ref{sec:open} open problems. Table~\ref{tab:map} is a map of the paper, and the notation is listed in the table after the references.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}lp{0.40\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Section & What it proves & What it uses\\
+\midrule
+\ref{sec:lower} & Theorem~\ref{thm:lower}, Corollary~\ref{cor:limits} & the ordered pairing~\eqref{eq:pairs}\\
+\ref{sec:crit} & Theorem~\ref{thm:crit}, the criterion & Theorem~\ref{thm:lower}, majorants of~\cite{GV81}\\
+\ref{sec:copies} & Theorem~\ref{thm:copies}, Corollary~\ref{cor:qubits}, Proposition~\ref{prop:lattice} & Theorems~\ref{thm:lower} and~\ref{thm:crit}\\
+\ref{sec:chain} & Theorem~\ref{thm:chain}, Lemma~\ref{lem:gaps}, Proposition~\ref{prop:gapped} & Theorems~\ref{thm:lower} and~\ref{thm:crit}, asymptotics of~\cite{DIK11}\\
+\ref{sec:cft} & Theorem~\ref{thm:cft} & Theorem~\ref{thm:crit}, modular invariance\\
+\bottomrule
+\end{tabular}
+\caption{A map of the paper: the statements proved in each section and what is used there.}
+\label{tab:map}
+\end{table}
+
+\section{The lower bound}\label{sec:lower}
+
+The state $\xi\otimes\ket{11}$ has the squared Schmidt coefficients $p_i$, and $\xi\otimes\varphi$ has the squared Schmidt coefficients $p_i\mu_j$. Let $q_1\ge q_2\ge\cdots$\phantomsection\label{def:q} be the products $p_i\mu_j$ in decreasing order. By von Neumann's trace inequality~\cite{VJN00}
+\begin{equation}\label{eq:pairs}
+F(\xi)=\sum_r\sqrt{p_rq_r} ,\qquad 1-F(\xi)=\frac12\sum_r\bigl(\sqrt{p_r}-\sqrt{q_r}\bigr)^2 .
+\end{equation}
+If $\xi$ has finite rank we set $p_r=0$ beyond the rank. For a probability vector $p$ let $H(p)=-\sum p_i\ln p_i$ and let $\sigma_p^2$ be the variance of $-\ln p_i$ under $p$.
+
+\begin{prop}\label{prop:entropy}
+Let $p$ and $q$ be probability vectors with finite entropies and variances, $\varepsilon=1-\sum_r\sqrt{p_rq_r}$ and $D=|H(q)-H(p)|$. Then
+\begin{equation}\label{eq:entropy}
+D\le\sqrt{2\varepsilon}\,\Bigl(\sqrt{\sigma_p^2+D^2/4}+\sqrt{\sigma_q^2+D^2/4}\Bigr)+(8\ln2-2)\,\varepsilon .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+We may assume $H(q)\ge H(p)$. Write $a=\sqrt{p_r}$, $b=\sqrt{q_r}$ and drop the index $r$. We compare both vectors with the point halfway between them. Let
+\[
+m=\Bigl(\frac{a+b}2\Bigr)^2,\qquad x=\frac{b-a}{b+a}\in[-1,1] ,
+\]
+so that $p=m(1-x)^2$ and $q=m(1+x)^2$. Terms with $a=b=0$ are left out. We have
+\begin{equation}\label{eq:mx}
+\sum mx^2=\frac14\sum(b-a)^2=\frac\varepsilon2 ,\qquad \sum4mx=\sum(q-p)=0 .
+\end{equation}
+Let $k(x)=2(1+x)^2\ln(1+x)-2(1-x)^2\ln(1-x)$. Inserting the two formulas for $p$ and $q$ gives, for every real number $c$,
+\begin{equation}\label{eq:mid}
+H(q)-H(p)=\sum(q-p)(-\ln m-c)-\sum m\bigl(k(x)-4x\bigr) .
+\end{equation}
+The function $k(x)-4x$ is odd, and its Taylor coefficients at $0$ are nonnegative: with $\ln(1\pm x)$ expanded, the coefficient of $x^{2i+1}$ in $k$ is $\frac{8}{(2i+1)(2i)(2i-1)}$ for $i\ge1$. So $|k(x)-4x|\le(k(1)-4)|x|^3\le(8\ln2-4)x^2$, and by~\eqref{eq:mx} the last sum in~\eqref{eq:mid} is at most $(4\ln2-2)\varepsilon$ in absolute value.
+
+For the first sum we use $q-p=(b-a)(b+a)$ and the Cauchy--Schwarz inequality. It is at most
+\[
+\Bigl(\sum(b-a)^2\Bigr)^{1/2}\Bigl(\sum4m(\ln m+c)^2\Bigr)^{1/2}=2\sqrt{2\varepsilon}\;\bigl\|\Phi(\sqrt m)\bigr\| ,\qquad \Phi(s)=s(-2\ln s-c) ,
+\]
+with the norm of $\ell^2$. Since $\sqrt m=(a+b)/2$,
+\[
+\Phi(\sqrt m)-\frac{\Phi(a)+\Phi(b)}2=\sqrt m\,\bigl[(1+x)\ln(1+x)+(1-x)\ln(1-x)\bigr] .
+\]
+The bracket is an even power series with nonnegative coefficients, so it lies between $0$ and $2\ln2\,x^2\le2\ln2\,|x|$. By~\eqref{eq:mx} the norm of the right side is at most $2\ln2\sqrt{\varepsilon/2}$. Let $c=(H(p)+H(q))/2$. Then $\|\Phi(a)\|^2=\sum p(-\ln p-c)^2=\sigma_p^2+D^2/4$, and in the same way $\|\Phi(b)\|^2=\sigma_q^2+D^2/4$. So the first sum in~\eqref{eq:mid} is at most
+\[
+\sqrt{2\varepsilon}\,\bigl(\|\Phi(a)\|+\|\Phi(b)\|\bigr)+4\ln2\;\varepsilon .
+\]
+Together with the bound for the last sum this is~\eqref{eq:entropy}. All series converge absolutely, since $\Phi(\sqrt m)$ and $b-a$ are in $\ell^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Let $p$ be the spectrum of $\xi$ and $q$ that of $\xi\otimes\varphi$. A level of $q$ is the sum of independent levels of $\xi$ and of $\varphi$. So $D=S$, $\sigma_p=\sigma$ and $\sigma_q^2=\sigma^2+V$. With $\sqrt{u^2+v^2}\le u+v$ and $\varepsilon\le\sqrt\varepsilon$, \eqref{eq:entropy} gives
+\[
+S\le\sqrt{2\varepsilon}\,\bigl(2\sigma+\sqrt V+S+(8\ln2-2)/\sqrt2\bigr) .
+\]
+The last constant is less than $2.51$. Solving for $\varepsilon$ gives~\eqref{eq:lower}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:limits}]
+(i) We bound the variance of the levels for a probability vector of length $n$. We have $\sum_ip_i(\ln p_i+\frac12\ln n)^2\le\frac14\ln^2n+C(1+\ln n)$. Indeed, for $p_i\ge1/n$ the square is at most $\frac14\ln^2n$. For $p_i<1/n$ write $p_i=e^{-u}/n$ with $u>0$. The square is $(u+\frac12\ln n)^2$, and $\frac1n\sum e^{-u}(u^2+u\ln n)\le C(1+\ln n)$. This gives $\sigma\le\frac12\ln n+C$ for all $n$, after increasing $C$, and Theorem~\ref{thm:lower} gives (i).
+
+(ii) Let $y_i=np_i$\phantomsection\label{def:yi}. Then $\sigma^2\le\sum p_i\ln^2y_i=\frac1n\sum y_i\ln^2y_i\le\frac Cn\sum(1+y_i^2)=C\bigl(1+n\sum p_i^2\bigr)$. For a random state $\mathbb E\,n\sum p_i^2=2n^2/(n^2+1)\le2$. By Markov's inequality $\sigma^2\le C'$ with probability at least $0.99$.
+
+(iii) Here $-\ln p_i=E_i/T+\ln Z$. Its variance is that of the energy divided by $T^2$, which is the heat capacity.
+
+(iv) The R\'enyi entropy of $\xi$ with index $\frac12$ is bounded by a constant that does not depend on the length~\cite[Theorem~1(a)]{Hua14}. So $\sum_ip_i^{1/2}\le C$. This sum is the mean of $e^{u/2}$ for the levels $u=-\ln p_i\ge0$. Since $u^2\le16e^{-2}e^{u/2}$ for $u\ge0$, we get $\sigma^2\le16e^{-2}C$, and Theorem~\ref{thm:lower} gives the claim.
+
+(v) Take $\psi$ as in Theorem~\ref{thm:copies} with $k=4$ and $\lambda$ outside the exceptional set. Put two spins of dimension $4$ on every site $x$ of the cylinder, a left one and a right one. The Hamiltonian is the sum over all sites $x$ of the projection onto the orthogonal complement of $\psi$ for the right spin of $x$ and the left spin of the next site along the axis. The terms commute and act on different pairs of spins. So the ground state is the product of the states $\psi$ over all $x$, it is unique, and the gap is $1$. The cut between the two halves separates the two spins of exactly $\ell^{d-1}$ of these pairs, and Theorem~\ref{thm:copies} gives the error. A projected entangled pair state has at most the Schmidt rank $D^{\ell^{d-1}}$ across this cut, and (i) applies.
+\end{proof}
+
+\section{A criterion for equality}\label{sec:crit}
+
+For a state $\xi$ and complex $z$ let
+\begin{equation}\label{eq:Z}
+Z(z)=Z_\xi(z)=\sum_ip_i^z .
+\end{equation}
+So $Z(1)=1$, and $\ln Z(1-s)$ is the cumulant generating function of the levels. In particular $(\ln Z)''(1)=\sigma^2$.
+
+\begin{thm}\label{thm:crit}
+Let $\xi_N$ be states with variances $\sigma_N^2\to\infty$. Suppose that there are $a\in(0,\frac12)$, $\theta_0>0$ and $K$, and numbers $\Theta_N$ with $\Theta_N/\sigma_N\to\infty$, such that for all large $N$:
+\begin{itemize}
+\item[(A)] $Z_N$ converges for $\operatorname{Re}z\ge1-a$ and has no zeros in the rectangle $R=\{|\operatorname{Re}z-1|\le a,\ |\operatorname{Im}z|\le\theta_0\}$. The branch $G_N$ of $\ln Z_N$ on $R$ that is real on the real axis satisfies $|G_N''|\le K\sigma_N^2$ on $R$ and $G_N''\ge\sigma_N^2/K$ on $R\cap\R$.
+\item[(B)] For every $\theta_1>0$ and all $N\ge N(\theta_1)$ we have $|Z_N(x+i\theta)|\le\sigma_N^{-6}Z_N(x)$ for $|x-1|\le a$ and $\theta_1\le|\theta|\le\Theta_N$.
+\end{itemize}
+Then for every target of finite rank $1-F(\xi_N)=(1+o(1))\,S^2/(8\sigma_N^2)$.
+\end{thm}
+
+Condition (B) says that the levels do not come close to a lattice of spacing $2\pi/\theta$. Such a lattice with a spacing of order $1/\sigma$ would already change the constant. The lower bound is Theorem~\ref{thm:lower}, so we have to prove the upper bound. We may assume $\Theta_N\le\sigma_N^2$. We drop the index $N$. The constants $C$ and $c'$ depend on $a$, $\theta_0$, $K$ and the target.
+
+\subsection*{The tilted distributions} Let $t_i=-\ln p_i$ be the levels and $n(t)=\#\{i:t_i\le t\}$. For $|\beta|\le a/2$ let $\nu_\beta$ be the distribution of $t_i$ when $i$ has the probability $p_i^{1-\beta}/Z(1-\beta)$. Then $\nu_0$ is the distribution of the levels under $p$. The mean of $\nu_\beta$ is $t(\beta)=-G'(1-\beta)$\phantomsection\label{def:tb}, and
+\begin{equation}\label{eq:mean}
+t'(\beta)=G''(1-\beta)\in[\sigma^2/K,K\sigma^2] ,\qquad t'(0)=\sigma^2 ,\qquad |t''(\beta)|\le C\sigma^2 .
+\end{equation}
+The last bound is Cauchy's estimate for $G'''$.
+
+\begin{lem}\label{lem:local}
+Let $u_0>0$. For $|\beta|\le a/2$, $|u|\le u_0$ and large $N$
+\[
+n\bigl(t(\beta)+u\bigr)=n\bigl(t(\beta)\bigr)\,e^{(1-\beta)u+O(1/\Theta)} ,
+\]
+where the constant in $O(\cdot)$ depends also on $u_0$. The same holds if $n$ is replaced on one or both sides by its limit from the left.
+\end{lem}
+
+\begin{proof}
+Let $\lambda=1-\beta$ and let $E(u)=e^{-\lambda u}$ for $u\ge0$ and $E(u)=0$ for $u<0$. From the definition of $\nu_\beta$
+\begin{equation}\label{eq:count}
+n(t)=Z(\lambda)\,e^{\lambda t}\,I(t) ,\qquad I(t)=\int E(t-s)\,d\nu_\beta(s) .
+\end{equation}
+So we have to show that $I(t(\beta)+u)=I(t(\beta))(1+O(1/\Theta))$. By Graham and Vaaler~\cite{GV81} there are integrable functions $E^-\le E\le E^+$ whose Fourier transforms vanish outside $[-\Theta,\Theta]$ and for which $\int(E^+-E^-)=2\pi/\Theta$. The Fourier transform of $E$ is $1/(\lambda+i\theta)$. Those of $E^\pm$ differ from it by at most $2\pi/\Theta$, and they are bounded. Let $\chi(\theta)=\int e^{-i\theta s}d\nu_\beta(s)=Z(\lambda+i\theta)/Z(\lambda)$ and
+\[
+J(t)=\frac1{2\pi}\int_{-\theta_1}^{\theta_1}\frac{e^{i\theta t}\chi(\theta)}{\lambda+i\theta}\,d\theta .
+\]
+We choose $\theta_1$ so small that $\chi(\theta)=\exp(-i\theta t(\beta)-\frac12G''(\lambda)\theta^2+O(\sigma^2|\theta|^3))$ and $|\chi(\theta)|\le e^{-c'\sigma^2\theta^2}$ for $|\theta|\le\theta_1$. This is possible by (A). Fourier inversion for $\int E^\pm(t-s)d\nu_\beta(s)$, and (B) for $\theta_1\le|\theta|\le\Theta$, give
+\[
+|I(t)-J(t)|\le C\Bigl(\frac1\Theta\int_{-\theta_1}^{\theta_1}|\chi|\,d\theta+\Theta\sigma^{-6}\Bigr)\le\frac C{\Theta\sigma}
+\]
+for all $t$, since $\Theta\le\sigma^2$. In $J(t(\beta)+u)-J(t(\beta))$ the integrand contains the factor $e^{i\theta u}-1=i\theta u+O(\theta^2)$. The term $i\theta u/\lambda$ against the even function $e^{-G''\theta^2/2}$ gives zero. The remaining terms are $O(\theta^2+\sigma^2\theta^4)e^{-c'\sigma^2\theta^2}$, and their integral is $O(\sigma^{-3})$. In the same way $J(t(\beta))\ge c'/\sigma$. So $I(t(\beta)+u)=I(t(\beta))(1+O(1/\Theta+1/\sigma^2))$, and $1/\sigma^2\le1/\Theta$. The bounds are uniform in $u$, so they hold for the limits from the left.
+\end{proof}
+
+\subsection*{The pairing} Let $c_j=-\ln\mu_j$\phantomsection\label{def:cj}, and let $c_*$ be the largest $c_j$. The number of products $p_i\mu_j\ge e^{-s}$ is $n_q(s)=\sum_jn(s-c_j)$. Let $\beta_1\le a/4$ be a small constant. Let $\mathcal T$\phantomsection\label{def:T} be the set of indices $r$ with $p_r=e^{-t(\beta)}$ for some $|\beta|\le\beta_1$.
+
+\begin{lem}\label{lem:delta}
+Let $r\in\mathcal T$, $p_r=e^{-t(\beta)}$ and $q_r=e^{-t(\beta)-\delta}$. Then $\delta=-\beta S+O(\beta^2+1/\Theta)$.
+\end{lem}
+
+\begin{proof}
+Let $t=t(\beta)$ and $s=t+\delta$. We have $n(t^-)<r\le n(t)$ and $n_q(s^-)<r\le n_q(s)$. First, $n_q(t+c_*)\ge n(t)\ge r$, so $\delta\le c_*$. By Lemma~\ref{lem:local}, $n_q(t-1)\le n(t)\,e^{-(1-\beta)+O(1/\Theta)}\sum_j\mu_j^{1-\beta}$. For small $\beta_1$ this is less than $n(t^-)$. So $\delta\ge-1$. Now Lemma~\ref{lem:local} applies to all $n(s-c_j)$ and gives
+\[
+n(t)\,e^{O(1/\Theta)}=r=n(t)\sum_je^{(1-\beta)(\delta-c_j)+O(1/\Theta)} .
+\]
+Hence $(1-\beta)\delta=-\ln\sum_j\mu_j^{1-\beta}+O(1/\Theta)$. The sum is $1+\beta S+O(\beta^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crit}]
+We estimate $\sum_r(\sqrt{p_r}-\sqrt{q_r})^2$. For $r\in\mathcal T$ Lemma~\ref{lem:delta} gives
+\[
+\bigl(\sqrt{p_r}-\sqrt{q_r}\bigr)^2=p_r\bigl(1-e^{-\delta/2}\bigr)^2=p_r\Bigl(\frac{\beta^2S^2}4+O\bigl(|\beta|^3+|\beta|/\Theta+1/\Theta^2\bigr)\Bigr) .
+\]
+By~\eqref{eq:mean} $t(\beta)-t(0)=\beta\sigma^2(1+O(|\beta|))$. So $\beta=O(|t-t(0)|/\sigma^2)$ and $\beta^2=(t-t(0))^2\sigma^{-4}(1+O(|\beta|))$. The variance of $\nu_0$ is $\sigma^2$, and its fourth central moment is $O(\sigma^4)$ by (A). So the sum over $r\in\mathcal T$ is at most
+\[
+\frac{S^2}{4\sigma^2}+O\bigl(\sigma^{-3}+\sigma^{-1}\Theta^{-1}+\Theta^{-2}\bigr)=\bigl(1+o(1)\bigr)\frac{S^2}{4\sigma^2} .
+\]
+For the other $r$ we use $(\sqrt{p_r}-\sqrt{q_r})^2\le p_r+q_r$. By Chernoff's bound and~\eqref{eq:mean}
+\[
+\nu_0\bigl(t>t(\beta)\bigr)\le Z(1-\beta)\,e^{-\beta t(\beta)}=\exp\Bigl(-\int_0^\beta b\,t'(b)\,db\Bigr)\le e^{-\beta^2\sigma^2/(2K)}\qquad(\beta>0) ,
+\]
+and the same bound holds for $t<t(-\beta)$. So the $p_r$ with $r\notin\mathcal T$ add up to $O(e^{-c'\sigma^2})$. By Lemma~\ref{lem:local} there is an index in $\mathcal T$ whose level is at least $t(\beta_1)-1$. If $p_r<e^{-t(\beta_1)}$, then $r$ is larger than this index, and the bound $\delta\ge-1$ gives $q_r\le e^{-t(\beta_1)+2}$. If $p_r>e^{-t(-\beta_1)}$, then $q_r\ge p_re^{-c_*}$. In both cases the level of $q_r$ is, for large $\sigma$, beyond $t(\beta_1/2)+c_*$ or below $t(-\beta_1/2)$. A level of $q$ is a level of $p$ plus some $c_j\in[0,c_*]$, so these $q_r$ also add up to $O(e^{-c'\sigma^2})$. With~\eqref{eq:pairs} we get $1-F\le(1+o(1))S^2/(8\sigma^2)$.
+\end{proof}
+
+\section{Many copies of one state}\label{sec:copies}
+
+\begin{proof}[Proof of Theorem~\ref{thm:copies}]
+Let $l_i=-\ln\lambda_i$\phantomsection\label{def:li} and $z_1(z)=\sum_i\lambda_i^z$. The spectrum of $\psi^{\otimes N}$ consists of the products of $N$ of the numbers $\lambda_i$, so $Z_N(z)=z_1(z)^N$ and $\sigma_N^2=Nv$. For almost every $\lambda$ the $l_i$ are not all equal, so $v>0$. Take $a$ and $\theta_0$ so small that $z_1$ has no zeros on the rectangle $R$ and that $(\ln z_1)''$ is positive on $R\cap\R$. Then (A) holds with a constant $K$ that depends on $\lambda$.
+
+For (B) let $w_i=\lambda_i^x/z_1(x)$\phantomsection\label{def:wi}. These weights are bounded from below for $|x-1|\le a$, and
+\begin{equation}\label{eq:copyphase}
+\Bigl|\frac{z_1(x+i\theta)}{z_1(x)}\Bigr|^2=1-\sum_{i,j}w_iw_j\bigl(1-\cos\theta(l_i-l_j)\bigr)\le1-c'\eta(\theta)^2 ,\qquad \eta(\theta)=\max_{2\le i\le k}\operatorname{dist}\Bigl(\frac{\theta(l_i-l_1)}{2\pi},\mathbb Z\Bigr) .
+\end{equation}
+So we need a lower bound for $\eta(\theta)$. Let $\alpha_1=(l_3-l_1)/(l_2-l_1)$ and $\alpha_2=(l_4-l_1)/(l_2-l_1)$\phantomsection\label{def:alpha}. The map $\lambda\mapsto(\alpha_1,\alpha_2)$ is a submersion where $l_2\ne l_1$, so the preimage of a null set is a null set. The series $\sum_m m^{-1}\ln^{-2}(m+1)$ converges. By the Borel--Cantelli lemma almost every pair $(\alpha_1,\alpha_2)$ satisfies
+\begin{equation}\label{eq:khin}
+\max_{i=1,2}\operatorname{dist}(m\alpha_i,\mathbb Z)\ge\frac{\kappa}{\sqrt m\,\ln(m+1)}\qquad\text{for all integers }m\ge1
+\end{equation}
+with some $\kappa=\kappa(\alpha_1,\alpha_2)>0$. This is the simple half of Khinchin's theorem~\cite{Khi26}. Let $\theta\ge\theta_1$ and $\eta=\eta(\theta)$. There is an integer $m\ge0$ with $|\theta(l_2-l_1)/2\pi-m|\le\eta$; we may assume $l_2>l_1$. If $m=0$, then $\eta\ge\theta_1(l_2-l_1)/2\pi$. If $m\ge1$, then multiplication by $\alpha_i$ gives $\operatorname{dist}(m\alpha_i,\mathbb Z)\le(1+|\alpha_i|)\eta$ for $i=1,2$, and~\eqref{eq:khin} gives $\eta\ge c'/(\sqrt m\ln(m+1))$. Here $m\le C\theta$.
+
+Let $\Theta_N=\sqrt N\ln N$. Then $\Theta_N/\sigma_N\to\infty$, and $\eta(\theta)^2\ge c'N^{-1/2}\ln^{-3}N$ for $\theta_1\le|\theta|\le\Theta_N$ and large $N$. By~\eqref{eq:copyphase}
+\[
+|Z_N(x+i\theta)|\le Z_N(x)\exp\bigl(-c'N^{1/2}\ln^{-3}N\bigr) ,
+\]
+which is less than $\sigma_N^{-6}Z_N(x)$ for large $N$. So (B) holds, and Theorem~\ref{thm:crit} gives~\eqref{eq:copies}.
+\end{proof}
+
+The proof shows where the condition $k\ge4$ comes from. With $k=3$ there is one ratio $\alpha_1$, and by Dirichlet's theorem there are infinitely many $m$ with $\operatorname{dist}(m\alpha_1,\mathbb Z)\le1/m$. For $N\approx m^2$ the levels of $\psi^{\otimes N}$ are then close to a lattice whose spacing is of the order of $1/\sigma_N$. On this scale the shift by $S$ is resolved only in part.
+
+\begin{proof}[Proof of Corollary~\ref{cor:qubits}]
+The variances of the pairs add up, so $\sigma^2\le nv_2$, and Theorem~\ref{thm:lower} gives $\liminf_nn\,e_n\ge S^2/(8v_2)$. For the upper bound let $\psi$ be the product of three pairs with the weights $\lambda^{(1)},\lambda^{(2)},\lambda^{(3)}>\frac12$, and let $h_i=\ln(\lambda^{(i)}/(1-\lambda^{(i)}))$\phantomsection\label{def:hi}. The function $z_1$ for $\psi$ is the product of the functions of the three pairs. So~\eqref{eq:copyphase} holds with $\eta(\theta)=\max_i\operatorname{dist}(\theta h_i/2\pi,\mathbb Z)$, and the proof of Theorem~\ref{thm:copies} applies with $\alpha_1=h_2/h_1$ and $\alpha_2=h_3/h_1$ for almost every choice of the three weights. Let $v$ be the sum of the three variances. If $n=3N+r$ with $r\in\{0,1,2\}$, the last $r$ pairs can be left unused, so $e_n$ is at most the error of $\psi^{\otimes N}$. Hence $\limsup_nn\,e_n\le3S^2/(8v)$. The three weights can be chosen as close to $0.917$ as we like, so $v$ can be as close to $3v_2$ as we like.
+\end{proof}
+
+If all levels lie on a lattice there is an obstruction that does not depend on $N$. The targets that are not excluded by it are embezzled more slowly.
+
+\begin{prop}\label{prop:lattice}
+\textup{(i)} Suppose that all levels $-\ln p_i$ of $\xi$ lie in a set $A+h\mathbb Z$ with $h>0$ and $A\in\R$. Let $d_j$ be the distance of $\ln\mu_j$ from $h\mathbb Z$. Then
+\begin{equation}\label{eq:lattice}
+1-F(\xi)\ge\frac12\sum_j\mu_j\bigl(1-e^{-d_j/2}\bigr)^2 .
+\end{equation}
+
+\textup{(ii)} Let $\psi$ have two Schmidt coefficients with the squares $\lambda_1>\lambda_2$, let $h=\ln(\lambda_1/\lambda_2)$ and $v=\lambda_1\lambda_2h^2$. If the target has finite rank, $S>0$ and all $\ln\mu_j$ are in $h\mathbb Z$, then
+\begin{equation}\label{eq:tanh}
+1-F\bigl(\psi^{\otimes N}\bigr)=\bigl(1+o(1)\bigr)\,\frac{S\tanh(h/4)}{\sqrt{2\pi Nv}}\qquad(N\to\infty) .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+(i) Consider an index $r$ with $q_r=p_i\mu_j$. If $p_r>0$, then the levels of $p_r$ and $q_r$ differ by at least $d_j$, so $(\sqrt{p_r}-\sqrt{q_r})^2\ge q_r(1-e^{-d_j/2})^2$. This also holds if $p_r=0$. For fixed $j$ the numbers $q_r=p_i\mu_j$ add up to $\mu_j$. Now~\eqref{eq:pairs} gives~\eqref{eq:lattice}.
+
+(ii) The levels are $t_m=-N\ln\lambda_1+mh$ with $0\le m\le N$, and $t_m$ has the multiplicity $\binom Nm$. Let $n_m=\sum_{i\le m}\binom Ni$\phantomsection\label{def:nm} and let $P_m=\binom Nme^{-t_m}$, which is a binomial distribution with mean $N\lambda_2$. Define $\beta_m$ by $m/(N-m)=e^{-(1-\beta_m)h}$. Then $\beta_m=0$ for $m=N\lambda_2$, and for $|m-N\lambda_2|\le N^{3/5}$
+\begin{equation}\label{eq:betam}
+\beta_m=\frac{(m-N\lambda_2)h}{Nv}\bigl(1+O(N^{-2/5})\bigr) .
+\end{equation}
+We consider these $m$ first. The quotient $\binom N{m-1}/\binom Nm$ is $e^{-(1-\beta_m)h}(1+O(1/N))$, and $\beta_{m-i}=\beta_m+O(i/N)$. Summing a series that is geometric up to these errors gives
+\[
+n_m=\binom Nm\frac{1+O(1/N)}{1-e^{-(1-\beta_m)h}},\qquad\frac{n_{m-j}}{n_m}=e^{-(1-\beta_m)hj}\bigl(1+O(1/N)\bigr)
+\]
+for bounded $j$. The number of $q_r\ge e^{-t_m}$ is $\sum_jn_{m-c_j/h}=n_m\bigl(\sum_j\mu_j^{1-\beta_m}+O(1/N)\bigr)$, which is $n_m(1+\beta_mS+O(\beta_m^2+1/N))$. It lies between $n_{m-1}$ and $n_{m+1}$. So $p_r=q_r$ except for the indices $r$ between $n_m$ and this number, for some $m$, and for these $\{p_r,q_r\}=\{e^{-t_m},e^{-t_{m+1}}\}$. Hence the $m$ under consideration contribute to $\sum_r(\sqrt{p_r}-\sqrt{q_r})^2$
+\[
+\sum_mn_me^{-t_m}\bigl(1-e^{-h/2}\bigr)^2\Bigl(|\beta_m|S+O\bigl(\beta_m^2+\tfrac1N\bigr)\Bigr)
+=\frac{(1-e^{-h/2})^2}{1-e^{-h}}\,S\sum_mP_m|\beta_m|+O(1/N) .
+\]
+The quotient on the right is $\tanh(h/4)$. By~\eqref{eq:betam} and the central limit theorem the sum is $(1+o(1))\sqrt{2/(\pi Nv)}$. The other $m$ contribute an exponentially small amount in a power of $N$, as at the end of the proof of Theorem~\ref{thm:crit}. The error is half of the sum.
+\end{proof}
+
+So the exponent of $N$ shows whether the levels lie on a lattice. The error is of order $1/N$ for a generic state, and at best of order $1/\sqrt N$ for a state with two Schmidt coefficients. This is the finite form of the difference between the factors of type III$_1$ and of type III$_\lambda$ in~\cite{vLSWW24}. In~\eqref{eq:tanh} the spectrum can only be shifted by whole steps $h$, and near the level $t_m$ a fraction of the coefficients proportional to $|\beta_m|$ has to make such a step. For $h$ of the order of $1/\sigma$ the right side of~\eqref{eq:tanh} is of the order $1/\sigma^2$ for a fixed target, and the two laws meet.
+
+\section{Free fermions on a chain}\label{sec:chain}
+
+In the ground state of Theorem~\ref{thm:chain} the modes with $|\theta|<k_F$ are filled. The correlation matrix of a block of $\ell$ sites is the Toeplitz matrix
+\begin{equation}\label{eq:T}
+T_\ell=\Bigl(\frac{\sin k_F(j-k)}{\pi(j-k)}\Bigr)_{0\le j,k<\ell} .
+\end{equation}
+Its eigenvalues $\nu_1,\dots,\nu_\ell$ lie in $(0,1)$. We write $\nu_k=1/(1+e^{\varepsilon_k})$ and call $\varepsilon_k\in\R$ the single particle levels\phantomsection\label{def:eps}. The reduced state of the block is a product over $\ell$ modes with the occupation probabilities $\nu_k$~\cite{Pes03}. So the $2^\ell$ numbers $p_i$ are the products with one factor $\nu_k$ or $1-\nu_k$ for every $k$, and
+\begin{equation}\label{eq:Zchain}
+Z(z)=\prod_{k=1}^\ell\bigl(\nu_k^z+(1-\nu_k)^z\bigr)=\prod_{k=1}^\ell\frac{1+e^{z\varepsilon_k}}{(1+e^{\varepsilon_k})^z} .
+\end{equation}
+
+\subsection*{The single particle levels} The entropy of the block was computed by Jin and Korepin~\cite{JK04} from the asymptotics of the characteristic polynomial of $T_\ell$. Slepian~\cite{Sle78} found the leading asymptotics of the $\nu_k$ in the transition region. We need a form with an error that is small compared with the spacing. Let
+\begin{equation}\label{eq:Psi}
+\Psi_\ell(x)=\frac x\pi\ln(2\ell\sin k_F)-2\arg\Gamma\Bigl(\frac12+\frac{ix}{2\pi}\Bigr)+k_F\ell ,
+\end{equation}
+where the argument is continuous in $x$ and vanishes for $x=0$.
+
+\begin{lem}\label{lem:gaps}
+Let $X>0$. There are $C$ and $\ell_0$ such that for $\ell\ge\ell_0$ the following holds. Every zero of $\cos\Psi_\ell$ in $[-X-1,X+1]$ has exactly one level $\varepsilon_k$ within the distance $C/(\ell\ln\ell)$, and every level in $[-X,X]$ is obtained in this way. In particular, the distance of neighbouring levels in $[-X,X]$ is at least $1/\ln\ell$ and at most $C/\ln\ell$, and an interval $I\subset[-X,X]$ contains $(|I|\pi^{-2}+o(1))\ln\ell$ levels.
+\end{lem}
+
+\begin{proof}
+Conjugation of $T_\ell$ by the diagonal matrix with the entries $e^{ik_Fj}$ moves the filled modes to the arc $0<\theta<2k_F$. Let $\lambda=1/(1+e^x)$. For real $x$ the number $x$ is a level if and only if the Toeplitz determinant $D_\ell(g)$ with the symbol $g=1_{(0,2k_F)}-\lambda$ vanishes. We allow complex $x$ with $|\operatorname{Re}x|\le X+1$ and $|\operatorname{Im}x|\le1$. Let
+\[
+b=\frac12+\frac{ix}{2\pi},\qquad z_0=1,\quad z_1=e^{2ik_F},\qquad \beta_0=b-1,\quad\beta_1=-b .
+\]
+Let $f$ be the Fisher--Hartwig symbol of~\cite[(1.2)]{DIK11} with $V=0$, $\alpha_j=0$ and the parameters $\beta_0,\beta_1$ at the points $z_0,z_1$. Since $\beta_0+\beta_1=-1$, the function $zf(z)$ is constant on the two arcs, and the ratio of its value on $(0,2k_F)$ to the value on the other arc is $e^{2\pi i\beta_1}=e^{-2\pi ib}=-e^x=(1-\lambda)/(-\lambda)$. So $g=\kappa zf$ with a constant $\kappa\ne0$.
+
+Let $\Phi_\ell$ be the monic polynomial of degree $\ell$ that is orthogonal with respect to $f$. The determinant formula~\cite[(1.17)]{DIK11} at $z=0$ gives $D_\ell(zf)=(-1)^\ell\Phi_\ell(0)D_\ell(f)$, so
+\begin{equation}\label{eq:shiftdet}
+D_\ell(g)=(-\kappa)^\ell\,\Phi_\ell(0)\,D_\ell(f) .
+\end{equation}
+The real parts of $\beta_0$ and $\beta_1$ differ by $|\operatorname{Im}x|/\pi<1$, and $\pm\beta_j$ stays away from the negative integers. So~\cite[Theorem~1.8]{DIK11} applies, with uniform errors by~\cite[Remark~1.9]{DIK11}. It says that for large $\ell$ the polynomial $\Phi_\ell$ exists, that is $D_\ell(f)\ne0$, and by~\cite[(1.23)]{DIK11}, with $w=|z_0-z_1|=2\sin k_F$,
+\begin{equation}\label{eq:phi0}
+\Phi_\ell(0)=\ell^{1-2b}w^{-2b}\frac{\Gamma(b)}{\Gamma(1-b)}+z_1^\ell\,\ell^{2b-1}w^{2b-2}\frac{\Gamma(1-b)}{\Gamma(b)}+O(1/\ell) .
+\end{equation}
+The error is as stated for $|\operatorname{Im}x|\le1/\ln\ell$, where the powers of $\ell$ are bounded. For real $x$ we have $\Gamma(1-b)=\overline{\Gamma(b)}$, and~\eqref{eq:phi0} becomes
+\begin{equation}\label{eq:cos}
+\Phi_\ell(0)=\frac{e^{ik_F\ell}}{\sin k_F}\cos\Psi_\ell(x)+O(1/\ell) .
+\end{equation}
+Both sides are analytic, so this holds in the whole region $|\operatorname{Re}x|\le X+1$, $|\operatorname{Im}x|\le1/\ln\ell$.
+
+In this region $\Psi_\ell'(x)=\frac1\pi\ln\ell+O(1)$. So the zeros of $\cos\Psi_\ell$ are real and have distances between $1/\ln\ell$ and $C/\ln\ell$ for large $\ell$; in fact the distance is $\pi^2/\ln\ell$ up to a factor $1+O(1/\ln\ell)$. At a distance of at least $\rho=B/(\ell\ln\ell)$ from the zeros $|\cos\Psi_\ell|\ge B/(C\ell)$. We choose $B$ so large that this exceeds the error in~\eqref{eq:cos}. By Rouch\'e's theorem $\Phi_\ell(0)$ has exactly one zero, as a function of $x$, in the disc of radius $\rho$ around each zero of $\cos\Psi_\ell$, and no other real zeros in $[-X,X]$. By~\eqref{eq:shiftdet} these are the zeros of $D_\ell(g)$. They are real, since $T_\ell$ is Hermitian and $|\operatorname{Im}x|<\pi$.
+\end{proof}
+
+For the levels outside a bounded interval we use the bound of Karnik, Romberg and Davenport~\cite[Theorem~1]{KRD21}. For $0<s<\frac12$ the number of $\nu_k$ in $(s,1-s)$ is at most $2\bigl\lceil\frac1{\pi^2}\ln(4\ell)\ln\frac4{s(1-s)}\bigr\rceil$. With $s=1/(1+e^u)$, and since the ceiling adds at most $2$, this gives
+\begin{equation}\label{eq:tail}
+\#\{k:|\varepsilon_k|<u\}\le C(1+u)\ln\ell\qquad(u\ge0,\ \ell\ge2) .
+\end{equation}
+Let $h$ be a continuous function on $\R$ with $|h(\varepsilon)|\le Ce^{-c'|\varepsilon|}$. By~\eqref{eq:tail} the levels with $|\varepsilon_k|>X$ contribute at most $Ce^{-c'X/2}\ln\ell$ to the sum of $h(\varepsilon_k)$. With Lemma~\ref{lem:gaps} we get
+\begin{equation}\label{eq:density}
+\sum_{k=1}^\ell h(\varepsilon_k)=\bigl(1+o(1)\bigr)\frac{\ln\ell}{\pi^2}\int_{\R}h(\varepsilon)\,d\varepsilon ,
+\end{equation}
+if the integral is not zero.
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain}]
+We check the conditions of Theorem~\ref{thm:crit} with $a=\frac25$. By~\eqref{eq:Zchain} the function $Z$ has a zero only if $z\varepsilon_k\in i\pi(2\mathbb Z+1)$ for some $k$, which is impossible for $\operatorname{Re}z>0$. Further
+\begin{equation}\label{eq:G2}
+G''(z)=\sum_{k=1}^\ell\frac{\varepsilon_k^2}{4\cosh^2(z\varepsilon_k/2)} .
+\end{equation}
+For $z=1$ this is $\sigma^2$. Since $\int\varepsilon^2/(4\cosh^2(\varepsilon/2))\,d\varepsilon=\pi^2/3$, \eqref{eq:density} gives
+\begin{equation}\label{eq:var13}
+\sigma^2=\bigl(1+o(1)\bigr)\tfrac13\ln\ell .
+\end{equation}
+
+(A) Let $\operatorname{Re}z=x\in[\frac35,\frac75]$ and $|\operatorname{Im}z|\le\theta_0=\frac12$. With $y=x\varepsilon_k/2$ and $y'=\operatorname{Im}(z)\varepsilon_k/2$ we have $|\cosh(z\varepsilon_k/2)|^2=\sinh^2y+\cos^2y'$ and $|y'|\le|y|$. This is at least $c'\cosh^2y$. So each term in~\eqref{eq:G2} is at most $C\varepsilon_k^2e^{-3|\varepsilon_k|/5}$, and by~\eqref{eq:density} $|G''|\le C\ln\ell$. On the real axis the terms with $|\varepsilon_k|\le1$ alone give $G''\ge c'\ln\ell$.
+
+(B) For $r>0$ and real $\tau$ we have $|1+re^{i\tau}|^2=(1+r)^2-2r(1-\cos\tau)$. So~\eqref{eq:Zchain} gives
+\begin{equation}\label{eq:decay}
+\ln\frac{|Z(x+i\theta)|}{Z(x)}\le-c'\sum_{|\varepsilon_k|\le1}\bigl(1-\cos\theta\varepsilon_k\bigr) .
+\end{equation}
+\phantomsection\label{def:C1}Let $C_1$ be the constant $C$ of Lemma~\ref{lem:gaps} for $X=1$, and let $\Theta_\ell=\ln\ell/C_1$. For $|\theta|\le\Theta_\ell$ the points $\theta\varepsilon_k$ with $|\varepsilon_k|\le1$ have distances between $|\theta|/\ln\ell$ and $C_1|\theta|/\ln\ell\le1$. Suppose $|\theta|\ge2\pi$. The interval $[-|\theta|,|\theta|]$ contains at least $|\theta|/2\pi$ disjoint intervals of length $\pi$ on which the cosine is not positive. By the upper bound for the distances each of them contains at least $c'\ln\ell/|\theta|$ of the points. So the sum in~\eqref{eq:decay} is at least $c'\ln\ell$. For $\theta_1\le|\theta|\le2\pi$ the sum is $(1+o(1))\pi^{-2}\ln\ell\int_{-1}^1(1-\cos\theta\varepsilon)d\varepsilon$ by Lemma~\ref{lem:gaps}, uniformly in $\theta$, and the integral is bounded from below. In both cases $|Z(x+i\theta)|\le\ell^{-c''}Z(x)$ with $c''=c''(\theta_1)>0$. This is smaller than $\sigma^{-6}Z(x)$ for large $\ell$. Since $\Theta_\ell/\sigma\to\infty$, (B) holds.
+
+Theorem~\ref{thm:crit} and~\eqref{eq:var13} give $1-F(\xi_\ell)=(1+o(1))\,3S^2/(8\ln\ell)$.
+\end{proof}
+
+The single particle levels are close to a lattice of spacing $\pi^2/\ln\ell$. This does not contradict (B). The levels of the state are sums of the $\varepsilon_k$, so the lattice becomes visible in $Z(1+i\theta)$ only for $\theta$ of the order of $\ln\ell$, and this is much larger than $\sigma$.
+
+\subsection*{Gapped free fermions in any dimension} Consider free fermions on $\mathbb Z^d$ with finitely many modes on every site and a conserved particle number. \phantomsection\label{def:Om}Let $P$ be the projection onto the filled modes, and let $P(x,y)$ be its block for the sites $x$ and $y$. If the Hamiltonian has finite range and a spectral gap at the Fermi energy, then
+\begin{equation}\label{eq:decayP}
+\|P(x,y)\|_1\le Le^{-\gamma|x-y|}
+\end{equation}
+with constants $L,\gamma>0$, where $|x|$ is the sum of the absolute values of the coordinates. For a set $\Omega\subset\mathbb Z^d$ let $|\partial\Omega|$ be the number of pairs of neighbouring sites of which exactly one is in $\Omega$.
+
+\begin{prop}\label{prop:gapped}
+Suppose that~\eqref{eq:decayP} holds, and let $\xi$ be the ground state, shared between $\Omega$ and its complement, where $|\partial\Omega|$ is finite. Then
+\[
+\sigma^2\le C_P\,|\partial\Omega| ,\qquad C_P=16e^{-2}L\sum_{z\in\mathbb Z^d}|z|e^{-\gamma|z|} ,
+\]
+and so $1-F(\xi)\ge S^2/\bigl(8(\sqrt{C_P|\partial\Omega|}+C_\varphi)^2\bigr)$. The order $1/|\partial\Omega|$ cannot be improved. For $d\ge2$ there is a translation invariant example with a gap, shared between the two halves of the cylinder $\mathbb Z\times(\mathbb Z/\ell)^{d-1}$, with the error $(1+o(1))S^2/(8v\ell^{d-1})$ for every target of finite rank.
+\end{prop}
+
+\begin{proof}
+Let $\nu_k=1/(1+e^{\varepsilon_k})$ be the eigenvalues of $1_\Omega P1_\Omega$. The reduced state is a product over the modes, and $\sigma^2=\sum_k\nu_k(1-\nu_k)\varepsilon_k^2$. The square root of $\nu_k(1-\nu_k)$ is $1/(2\cosh(\varepsilon_k/2))\le e^{-|\varepsilon_k|/2}$, and $u^2e^{-u/2}\le16e^{-2}$ for $u\ge0$. Hence
+\[
+\sigma^2\le16e^{-2}\sum_k\sqrt{\nu_k(1-\nu_k)} .
+\]
+Since $P^2=P$, we have $1_\Omega P1_\Omega-(1_\Omega P1_\Omega)^2=QQ^*$ with $Q=1_\Omega P1_{\Omega^c}$. So the sum is the trace norm of $Q$, and it is at most $\sum_{x\in\Omega,\,y\notin\Omega}\|P(x,y)\|_1$. Fix $z=y-x$ and a shortest lattice path from $0$ to $z$. For $x\in\Omega$ and $x+z\notin\Omega$ the translated path from $x$ to $x+z$ has a step across the boundary of $\Omega$. For each of the $|z|$ steps, different $x$ give different pairs of neighbours. So at most $|z||\partial\Omega|$ sites $x$ belong to $z$. With~\eqref{eq:decayP} this gives the bound for $\sigma^2$, and Theorem~\ref{thm:lower} gives the bound for the error.
+
+For the example put three left and three right modes on every site. For $i=1,2,3$ let one particle fill the mode $\sqrt{\lambda^{(i)}}\,a_i+\sqrt{1-\lambda^{(i)}}\,b_i$, where $a_i$ is a right mode of $x$ and $b_i$ is a left mode of the next site along the axis, with the three weights from the proof of Corollary~\ref{cor:qubits}. The Hamiltonian that gives the energy $-1$ to these modes and $+1$ to the modes orthogonal to them has a gap. The cut separates $\ell^{d-1}$ copies of a product of three pairs, and by that proof the error is $(1+o(1))S^2/(8v\ell^{d-1})$, where $v$ is the sum of the three variances.
+\end{proof}
+
+The entropy of disordered free fermions obeys a bound of the same kind~\cite{PS14}. The proposition uses only the decay~\eqref{eq:decayP}, so it also applies without a gap when $P(x,y)$ decays because of localisation, provided that the decay holds for the mean of $\|P(x,y)\|_1$ over the disorder. The proof then bounds the mean of $\sigma^2$, and since $x\mapsto S^2/(8(\sqrt x+C_\varphi)^2)$ is convex, the mean error obeys the same bound. For the model of Qi, Wu and Zhang~\cite{QWZ06} on the square lattice, with $\Omega$ a square of side $11$, the quotient $\sigma^2/|\partial\Omega|$ is $0.386$ for the mass $-1$, where the Chern number is not zero, and $0.340$ for the mass $-3$, where it is zero.
+
+\section{Conformal entanglement spectra}\label{sec:cft}
+
+Cardy and Tonni~\cite{CT16} remove small discs around the end points of the interval and impose conformal boundary conditions on them. The remaining region is mapped to an annulus of width $W$, and the reduced density matrix has the eigenvalues
+\begin{equation}\label{eq:cftp}
+p_i=\frac{q^{\Delta_i-c/24}}{\sum_jq^{\Delta_j-c/24}} ,\qquad q=e^{-2\pi^2/W} ,
+\end{equation}
+where $\Delta_i\ge0$ are the dimensions of the boundary operators, listed with their multiplicities. We take the same boundary condition at both ends. For $\operatorname{Re}s>0$ let $\mathcal X(s)=\sum_ie^{-2\pi s(\Delta_i-c/24)}$. By modular invariance~\cite{Car89}
+\begin{equation}\label{eq:modular}
+\mathcal X(s)=\sum_{j\ge0}A_j\,e^{-2\pi(h_j-c/24)/s} ,\qquad A_0>0,\quad A_j\ge0,\quad h_0=0,\quad h_j\ge h_*>0\ (j\ge1) .
+\end{equation}
+Here $A_j$ is the square of the overlap of the boundary state with the $j$th state of the closed channel, and $j=0$ is the vacuum.
+
+We call $\xi_W$ a \emph{conformal entanglement spectrum} of central charge $c>0$ and width $W$ if its squared Schmidt coefficients are given by~\eqref{eq:cftp} and if~\eqref{eq:modular} holds\phantomsection\label{def:cfts}. All rational boundary conformal field theories with a unique vacuum give examples. The simplest is the free Dirac fermion with $c=1$, for which the single particle levels are $\pm(k+\frac12)2\pi^2/W$ with $k\ge0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cft}]
+By~\eqref{eq:cftp} $Z(z)=\mathcal X(\pi z/W)\,\mathcal X(\pi/W)^{-z}$, and by~\eqref{eq:modular}
+\begin{equation}\label{eq:cftX}
+\mathcal X(\pi z/W)=A_0e^{cW/(12z)}\bigl(1+r(z)\bigr),\qquad |r(z)|\le\sum_{j\ge1}\frac{A_j}{A_0}e^{-2Wh_j\operatorname{Re}(1/z)} .
+\end{equation}
+Let $a=\frac14$ and $\theta_0=\frac14$. On a neighbourhood of the rectangle $R$ the real part of $1/z$ is bounded from below, so $r(z)=O(e^{-c'W})$. Hence $Z$ has no zeros on $R$, and by Cauchy's estimate $G''(z)=cW/(6z^3)+O(e^{-c'W})$. The real part of $z^{-3}$ is positive on the real axis, and we get (A) and
+\begin{equation}\label{eq:cftvar}
+\sigma^2=\frac{cW}6+O(e^{-c'W}) .
+\end{equation}
+
+For (B) we need the size of the sum in~\eqref{eq:cftX} when $\operatorname{Re}(1/z)$ is small. For $0<u\le1$ we have by~\eqref{eq:modular} with $s=1/u$
+\begin{equation}\label{eq:growth}
+\sum_jA_je^{-2\pi uh_j}\le\mathcal X(1/u)=e^{\pi c/(12u)}\sum_ie^{-2\pi\Delta_i/u}\le Ce^{C/u} .
+\end{equation}
+For $u\ge1$ the sum is bounded. Let $z=x+i\theta$ with $|x-1|\le a$ and $\theta_1\le|\theta|\le\Theta_W=\eta W$\phantomsection\label{def:ThW}, where $\eta\le1$ is a small constant. We use $\operatorname{Re}(1/z)=x/(x^2+\theta^2)$ and~\eqref{eq:growth} with $u=\frac W\pi\operatorname{Re}(1/z)$. Then $1/u\le C(1+\theta^2)/W$, and
+\[
+\frac{|Z(x+i\theta)|}{Z(x)}=\frac{|\mathcal X(\pi z/W)|}{\mathcal X(\pi x/W)}\le C\exp\Bigl(-\frac{cW}{12}\cdot\frac{\theta^2}{x(x^2+\theta^2)}+\frac{C(1+\theta^2)}W\Bigr) .
+\]
+For $|\theta|\le1$ the last term is bounded and the first one is at least $c'\theta_1^2W$ in absolute value. For $1\le|\theta|\le\eta W$ the first term is at least $c'W$ in absolute value, with $c'$ independent of $\eta$, and the last term is at most $2C\eta^2W+C$. We choose $\eta$ so that $2C\eta^2\le c'/2$. In both cases the quotient is exponentially small in $W$, and (B) holds, since $\Theta_W/\sigma\to\infty$. Theorem~\ref{thm:crit} and~\eqref{eq:cftvar} give~\eqref{eq:cft}.
+\end{proof}
+
+If the boundary conditions at the two ends differ, the coefficients $A_j$ in~\eqref{eq:modular} are products of two overlaps. By the Cauchy--Schwarz inequality~\eqref{eq:growth} still holds for the sum of $|A_j|$, and the proof does not change as long as $A_0\ne0$. For a half line with one end point at the distance $\ell$ from the boundary the width is $W=\ln(2\ell/a)$~\cite{CT16}, and the error is $3S^2/(4c\ln\ell)$ at leading order. It is twice as large as for an interval with two end points.
+
+In the variable $1/z$ the leading term of $\ln Z(z)$ is $\frac{cW}{12}(1/z-z)$. This is the known form of the R\'enyi entropies in conformal field theory~\cite{CC04,CL08}. Theorem~\ref{thm:cft} needs this form for complex $z$ with an imaginary part up to a large multiple of $\sqrt W$. Knowing the R\'enyi entropies for all real indices is not enough, because they do not detect whether the levels are close to a fine lattice.
+
+\section{Numbers}\label{sec:num}
+
+For a given spectrum the error can be computed from~\eqref{eq:pairs} by sorting. We did this for blocks of the free fermion chain, for the conformal spectra of the Dirac fermion, for copies and for random states. For the chain the distribution of the levels was computed on a grid of width $0.001$ or $0.002$; halving the width changes the errors for $\ell=64$ by less than $10^{-4}$. The levels of the conformal spectra lie on a lattice, and the spectra of copies are of finite rank, so both are used without a grid, up to rounding. In the figures and tables the error is multiplied by $8\sigma^2/S^2$, so that the theorems predict the limit $1$.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_widths.tex}
+\caption{Distribution of the levels $-\ln p$ under $p$. Solid: a block of $512$ sites at half filling, with mean $2.81$ and variance $2.61$. Dashed: a random state of two systems of dimension $512$. The random state has the larger entropy and the narrower distribution, and it is the worse resource.}
+\label{fig:widths}
+\end{figure}
+
+\subsection*{Entropy is the wrong measure} Figure~\ref{fig:widths} compares a block of the critical chain with a random state. Figure~\ref{fig:entropy} shows the errors for a maximally entangled target of rank two against the entropy of the shared state. For random states of two systems of dimension $n$ the mean error is $0.111$ for $n=8$ and $0.103$ for all $n$ between $32$ and $512$, while the entropy grows from $1.6$ to $5.7$; the variance is $0.54$. For the critical chain and for copies the error decreases.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_entropy.tex}
+\caption{Error for the target $\mu=(\frac12,\frac12)$ against the entropy of the shared state: random states (triangles), blocks of the chain at half filling with $4$ to $512$ sites (circles), copies of the state with $\lambda=(0.4,0.3,0.2,0.1)$ (squares).}
+\label{fig:entropy}
+\end{figure}
+
+\subsection*{The chain} Figure~\ref{fig:levels} shows the single particle levels of a block at half filling and the zeros of $\cos\Psi_\ell$. For $\ell=200$ and half filling the levels with $|\varepsilon_k|<6$ satisfy $\cos\Psi_\ell(\varepsilon_k)=0$ up to an error of $5\cdot10^{-6}$ in $\Psi_\ell/\pi$, for $\ell=801$ up to $7\cdot10^{-7}$, and for $k_F=1$ and $\ell=800$ up to $6\cdot10^{-4}$. Figure~\ref{fig:phases} shows the quantity in condition (B). For the block of $512$ sites $-\ln|Z(1+i\theta)|$ first returns to a value near zero at $\theta\approx10.9$, and for the conformal spectrum at $\theta\approx10.0$. This is about $4\pi$ divided by the spacing of the single particle levels near zero. The spacing is of the order of $1/\ln\ell$, so the return moves to infinity faster than $\sigma$, as (B) requires.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_levels.tex}
+\caption{Single particle levels of a block of $\ell$ sites at half filling (circles) and the zeros of $\cos\Psi_\ell$ for even $\ell$ (lines) against $\ln(2\ell)$.}
+\label{fig:levels}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_phases.tex}
+\caption{The function $-\ln|Z(1+i\theta)|$ for four shared states with nearly the same variance $\sigma^2\approx2.6$: a block of $512$ sites (solid), the conformal spectrum with $c=1$ (dashed), $14$ copies of the state with $\lambda=(0.4,0.3,0.2,0.1)$ (dotted), and $9$ copies of the state with $\lambda=(0.8,0.2)$ (gray). For the last one the levels lie on a lattice, and the function is periodic with the period $2\pi/\ln4=4.53$.}
+\label{fig:phases}
+\end{figure}
+
+Table~\ref{tab:chain} and Figure~\ref{fig:ratio} contain the errors for the targets $\mu^{(1)}=(\frac12,\frac12)$, $\mu^{(2)}=(0.7,0.3)$ and $\mu^{(3)}=(0.5,0.3,0.2)$\phantomsection\label{def:targets}. For the chain $\sigma^2$ grows by only $\frac13\ln2=0.231$ when $\ell$ is doubled, and for $\ell=1024$ it is $2.85$. For the maximally entangled target the normalised error is still $1.54$ there. The conformal spectra allow much larger variances. At $W=640$ the normalised errors are $1.013$, $1.012$ and $1.005$ for the three targets.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}rccccrccc@{}}
+\toprule
+\multicolumn{5}{c}{block of the chain} & \multicolumn{4}{c}{conformal spectrum, $c=1$}\\
+$\ell$ & $\sigma^2$ & $\mu^{(1)}$ & $\mu^{(2)}$ & $\mu^{(3)}$ & $W$ & $\mu^{(1)}$ & $\mu^{(2)}$ & $\mu^{(3)}$\\
+\midrule
+4 & 0.986 & 1.726 & 1.186 & 0.911 & 10 & 1.902 & 1.313 & 1.101\\
+16 & 1.458 & 1.740 & 1.267 & 1.060 & 20 & 1.617 & 1.187 & 1.125\\
+64 & 1.921 & 1.687 & 1.209 & 1.060 & 40 & 1.268 & 1.128 & 1.073\\
+128 & 2.152 & 1.652 & 1.166 & 1.061 & 80 & 1.112 & 1.088 & 1.038\\
+256 & 2.383 & 1.615 & 1.134 & 1.064 & 160 & 1.054 & 1.041 & 1.019\\
+512 & 2.614 & 1.579 & 1.117 & 1.071 & 320 & 1.027 & 1.019 & 1.009\\
+1024 & 2.845 & 1.543 & 1.115 & 1.080 & 640 & 1.013 & 1.012 & 1.005\\
+\bottomrule
+\end{tabular}
+\caption{The number $(1-F)\,8\sigma^2/S^2$ for the three targets. On the left, blocks of the free fermion chain at half filling. On the right $\sigma^2=W/6$.}
+\label{tab:chain}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_ratio.tex}
+\caption{The normalised error $(1-F)\,8\sigma^2/S^2$ against $\sigma^2$ for the targets $\mu^{(1)}$ (circles), $\mu^{(2)}$ (squares) and $\mu^{(3)}$ (triangles). White: blocks of the chain. Black: conformal spectra with $c=1$.}
+\label{fig:ratio}
+\end{figure}
+
+The lower bound can be made slightly sharper by solving~\eqref{eq:entropy} for $\varepsilon$ instead of passing to~\eqref{eq:lower}. For the chain with $\ell=1024$ it is then between $52$ and $72$ per cent of the error, for the conformal spectra at $W=640$ more than $98$ per cent.
+
+\subsection*{The pairing} In the proof of Theorem~\ref{thm:crit} the $r$th levels of $p$ and $q$ differ by $\delta_r\approx-\beta S$, where $\beta$ is close to $(t-t(0))/\sigma^2$. Figure~\ref{fig:pairing} shows this for $60$ copies of a state. At the mean level the difference vanishes. So the shift by $S$, which each pair undergoes when the target is added, is not visible in the ordered pairing at the centre of the distribution. It appears as a slope.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_pairing.tex}
+\caption{Difference $\delta_r$ between the $r$th levels of $q$ and $p$ against $(t-t(0))/\sigma^2$ for $60$ copies of the state with $\lambda=(0.4,0.3,0.2,0.1)$ and $\mu=(\frac12,\frac12)$. Circles: averages over windows of width $0.025$. Line: $-S(t-t(0))/\sigma^2$.}
+\label{fig:pairing}
+\end{figure}
+
+\subsection*{Copies} Figure~\ref{fig:copies} shows the normalised errors for copies. For two states with four Schmidt coefficients they decrease to $1.07$ and $1.02$ at $N=120$. For $\lambda=(0.6,0.3,0.1)$, with three coefficients, the value is between $1.19$ and $1.23$ for $N=160$, $320$, $640$ and $1000$. This is the effect of Dirichlet's theorem described after the proof of Theorem~\ref{thm:copies}. Figure~\ref{fig:lattice} shows copies of the state with $\lambda=(0.8,0.2)$. For the maximally entangled target of rank four the levels of the target are $\ln4=h$, and~\eqref{eq:tanh} predicts $\sqrt N(1-F)\to0.3325$. The computed value for $N=2560$ is $0.3323$. For $\mu=(0.7,0.3)$ the error stays at $0.0289$, and the bound~\eqref{eq:lattice} is $0.0105$.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_copies.tex}
+\caption{The normalised error $(1-F)\,8Nv/S^2$ for $N$ copies and $\mu=(\frac12,\frac12)$. Circles: $\lambda=(0.4,0.3,0.2,0.1)$. Squares: $\lambda=(0.55,0.25,0.13,0.07)$. Triangles: $\lambda=(0.6,0.3,0.1)$.}
+\label{fig:copies}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_lattice.tex}
+\caption{Error for $N$ copies of the state with $\lambda=(0.8,0.2)$, on logarithmic scales. Circles: maximally entangled target of rank four, whose levels lie on the lattice; the line is~\eqref{eq:tanh}. Squares: $\mu=(0.7,0.3)$. Triangles, for comparison: copies of the state with $\lambda=(0.4,0.3,0.2,0.1)$ and $\mu=(\frac12,\frac12)$, with the line $S^2/(8Nv)$.}
+\label{fig:lattice}
+\end{figure}
+
+\section{Experiments}\label{sec:exp}
+
+\subsection*{Entangled pairs of qubits} By Corollary~\ref{cor:qubits} a large number of pairs $\sqrt\lambda\,\ket{00}+\sqrt{1-\lambda}\,\ket{11}$ is best used with weights near $0.917$ that are not all equal. A supply of maximally entangled pairs is useless for embezzlement. The unitaries are permutations of the Schmidt basis, the same for Alice and for Bob.
+
+Figure~\ref{fig:pairs} shows the errors for a maximally entangled target of rank two. With the three weights $0.88$, $0.92$, $0.95$ in equal numbers the error is $0.071$ for $9$ pairs and $0.043$ for $18$ pairs. If all pairs have the weight $0.917$, the levels lie on a lattice, and the error does not go below $0.129$. For a small number of pairs it is better to grade the weights, as in the spectrum of a critical chain. We take $\lambda_k=1/(1+e^{-(k+1/2)g})$ for $k=0,\dots,n-1$ and choose the best $g$ on a grid of width $0.05$. Table~\ref{tab:pairs} contains the results. With four pairs the error is $0.060$, and with $14$ pairs it is $0.0157$, where $S^2/(8\sigma^2)$ is $0.0147$. Without a shared state the error is $1-1/\sqrt2=0.293$. An experiment with a few pairs of trapped ions or photons that changes only the weights would show the effect: four maximally entangled pairs leave the error at $0.293$, and four graded pairs reduce it to $0.060$.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}rcccl@{}}
+\toprule
+$n$ & $g$ & $1-F$ & $S^2/(8\sigma^2)$ & weights $\lambda_k$\\
+\midrule
+2 & 1.80 & 0.1011 & 0.1007 & 0.711, 0.937\\
+4 & 0.95 & 0.0602 & 0.0509 & 0.617, 0.806, 0.915, 0.965\\
+6 & 0.60 & 0.0400 & 0.0342 & 0.574, 0.711, 0.818, 0.891, 0.937, 0.964\\
+8 & 0.45 & 0.0292 & 0.0257 & 0.556, 0.663, 0.755, $\dots$, 0.967\\
+10 & 0.35 & 0.0228 & 0.0206 & 0.544, 0.628, 0.706, $\dots$, 0.965\\
+12 & 0.30 & 0.0185 & 0.0171 & 0.537, 0.611, 0.679, $\dots$, 0.969\\
+14 & 0.25 & 0.0157 & 0.0147 & 0.531, 0.593, 0.651, $\dots$, 0.967\\
+\bottomrule
+\end{tabular}
+\caption{Graded weights for $n$ pairs of qubits and the target $\mu=(\frac12,\frac12)$.}
+\label{tab:pairs}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_pairs.tex}
+\caption{Error for a maximally entangled target of rank two when the shared state consists of partially entangled qubit pairs. White circles: the weights $0.88$, $0.92$, $0.95$ in equal numbers. Squares: all pairs with the weight $0.917$. Triangles: maximally entangled pairs. Black circles: the graded weights of Table~\ref{tab:pairs}. Line: the leading order $S^2/(8v_2n)$ of the smallest error.}
+\label{fig:pairs}
+\end{figure}
+
+\subsection*{Cold atoms} For free fermions the entropy of a block is a sum over the cumulants of the number of particles in it~\cite{KL09}. The variance $\sigma^2$ is also tied to this number. For the chain the variance of the particle number is $\sum_k\nu_k(1-\nu_k)$, and by~\eqref{eq:density}
+\begin{equation}\label{eq:number}
+\sigma^2=\bigl(1+o(1)\bigr)\frac{\pi^2}3\operatorname{Var}(\text{number of particles in the block}) .
+\end{equation}
+For blocks of $4$ to $512$ sites the quotient of the two sides increases from $0.81$ to $0.92$. The number of particles in a block can be counted in a quantum gas microscope~\cite{BGPFG09}. So a measurement of its fluctuations gives the error that is possible in principle with this block, $S^2/(8\sigma^2)$ at leading order (Figure~\ref{fig:number}).
+
+\begin{figure}[tbp]
+\centering
+\input{figs/fig_number.tex}
+\caption{Error for $\mu=(0.7,0.3)$ with a block of the chain against the variance of the particle number of the block (circles), and the prediction $3S^2/(8\pi^2\operatorname{Var})$ from~\eqref{eq:number} (line).}
+\label{fig:number}
+\end{figure}
+
+\subsection*{Interacting systems} For general systems $\sigma^2$ is the second derivative of $\ln\sum_ip_i^z$ at $z=1$. R\'enyi entropies have been measured with randomised measurements~\cite{BEJ19}. \phantomsection\label{def:Sa}From the entropies $S_\alpha$ with index $\alpha$ close to $1$ one gets $\sigma^2=-2\,\frac{d}{d\alpha}S_\alpha|_{\alpha=1}$. By Theorem~\ref{thm:lower} such a measurement excludes embezzlement below $S^2/(8(\sigma+C_\varphi)^2)$ for every choice of unitaries. In a critical chain Theorem~\ref{thm:cft} predicts that the smallest error times $\ln\ell$ is $3S^2/(8c)$.
+
+\subsection*{Black holes} By Corollary~\ref{cor:limits}(iii) the thermofield double state of a system with a large entropy is a bad resource if its heat capacity is small. A near-extremal black hole is an example. At low temperature its entropy stays large, but in the semiclassical description its heat capacity is proportional to the temperature~\cite{MSY16}. So for two observers who share the thermofield double state of such a black hole the error of embezzlement stays bounded from below at low temperature, although the entropy is large.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item What is the next term in Theorem~\ref{thm:chain}? For the maximally entangled target the normalised error at $\ell=1024$ is $1.54$. Theorem~\ref{thm:crit} gives a relative error of the order $1/\sigma+\sigma/\Theta$, which is $1/\sqrt{\ln\ell}$ for the chain. In the proof the shift $\delta$ is expanded only to first order in $\beta$, and the majorants lose a term $1/\Theta$.
+\item For three Schmidt coefficients, what are the upper and lower limits of $N(1-F(\psi^{\otimes N}))$? They should depend on the continued fraction of $\alpha_1$. At the values of $N$ that belong to a good rational approximation the levels are close to a lattice of spacing of order $1/\sigma$, and one needs a formula between~\eqref{eq:copies} and~\eqref{eq:tanh}.
+\item Does~\eqref{eq:chain}, with the central charge as in Theorem~\ref{thm:cft}, hold for interacting critical chains such as the Heisenberg chain? The lower bound needs only $\sigma^2=(\frac c3+o(1))\ln\ell$. The upper bound needs condition (B), a statement on R\'enyi entropies with complex index, and our proof of (B) for the chain uses independent modes.
+\item Gapped chains do not embezzle, by Corollary~\ref{cor:limits}(iv). In dimension $d\ge2$ some gapped ground states have an error of the order $\ell^{1-d}$, by part (v), and stabiliser states, for which all levels are equal, do not embezzle. Is $\ell^{1-d}$ the best order for every gapped ground state? For free fermions it is, by Proposition~\ref{prop:gapped}. In general it would be enough, by Theorem~\ref{thm:lower}, to prove that $\sigma^2=O(\ell^{d-1})$, and our proof for free fermions uses the product over modes. For projected entangled pair states we only have $\ell^{2-2d}$. Which gapped states satisfy (B)?
+\item How large is the error if Alice and Bob may use only Gaussian unitaries on a free fermion chain, for a Gaussian target? The upper bound of~\cite{KvLSW25} is a power of $1/\ln\ell$ with a smaller exponent. The lower bound of Theorem~\ref{thm:lower} still holds. The best pairing of all levels is not Gaussian, so a different matching, of the single particle levels, is needed.
+\item How many gates are needed? Schwartzman~\cite{Sch24} proves lower bounds on the complexity of embezzlement that grow with the precision. The permutation that sorts the products $p_i\mu_j$ acts on all levels. For copies one would like a circuit whose size is a polynomial in $N$.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs behind the figures and numbers, and their output, are at
+\begin{center}\small
+\url{https://github.com/yspennstate/embezzlement-and-the-entanglement-spectrum}.
+\end{center}
+A public description of Math Brain, the shared memory of claims and proofs used in this work~\cite{MathBrainRepo}, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Y.~Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. Claude Opus 5.6 (Anthropic) proposed the statements and wrote the proofs, the programs and the text. The argument rests on results of other authors: the asymptotics of Deift, Its and Krasovsky~\cite{DIK11}, the majorants of Graham and Vaaler~\cite{GV81}, the eigenvalue bound of Karnik, Romberg and Davenport~\cite{KRD21}, and the entanglement spectra of Cardy and Tonni~\cite{CT16}. The author directed the work. An instance of Claude Sonnet 5.6 that had not written the paper read the proofs, the numbers and the cited work before release. There has been no independent review by a mathematician. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302. arXiv:quant-ph/0201041.
+\bibitem{vLSWW24b} L.~van Luijk, A.~Stottmeister, R.~F.~Werner and H.~Wilming, Relativistic quantum fields are universal entanglement embezzlers, \emph{Phys. Rev. Lett.} \textbf{133} (2024), 261602. arXiv:2401.07292.
+\bibitem{vLSWW24} L.~van Luijk, A.~Stottmeister, R.~F.~Werner and H.~Wilming, Embezzlement of entanglement, quantum fields, and the classification of von Neumann algebras, preprint, 2024. arXiv:2401.07299.
+\bibitem{vLSW24} L.~van Luijk, A.~Stottmeister and H.~Wilming, Critical fermions are universal embezzlers, \emph{Nature Phys.} \textbf{21} (2025), 1141--1146. arXiv:2406.11747.
+\bibitem{KvLSW25} A.~Kera, L.~van Luijk, A.~Stottmeister and H.~Wilming, Gaussian fermionic embezzlement of entanglement, preprint, 2025. arXiv:2509.15749.
+\bibitem{YQ10} H.~Yao and X.-L.~Qi, Entanglement entropy and entanglement spectrum of the Kitaev model, \emph{Phys. Rev. Lett.} \textbf{105} (2010), 080501.
+\bibitem{dBJK19} J.~de~Boer, J.~J\"arvel\"a and E.~Keski-Vakkuri, Aspects of capacity of entanglement, \emph{Phys. Rev. D} \textbf{99} (2019), 066012. arXiv:1807.07357.
+\bibitem{Sh26b} Y.~Shmalo, How well does a thermofield double embezzle entanglement?, preprint, 2026. \url{https://github.com/yspennstate/how-well-does-a-thermofield-double-embezzle}
+\bibitem{Sie26} P.~Sierant, Exact quantification of nonlocal magic, preprint, 2026. arXiv:2608.28563.
+\bibitem{AW68} H.~Araki and E.~J.~Woods, A classification of factors, \emph{Publ. Res. Inst. Math. Sci.} \textbf{4} (1968), 51--130.
+\bibitem{CT16} J.~Cardy and E.~Tonni, Entanglement Hamiltonians in two-dimensional conformal field theory, \emph{J. Stat. Mech.} (2016), 123103. arXiv:1608.01283.
+\bibitem{Sh26a} Y.~Shmalo, The best fidelity of entanglement embezzlement, preprint, 2026. \url{https://github.com/yspennstate/best-fidelity-of-entanglement-embezzlement}
+\bibitem{Sh26c} Y.~Shmalo, Embezzlement of entanglement as an eigenvalue problem on a tree, preprint, 2026. \url{https://github.com/yspennstate/embezzlement-eigenvalue-on-a-tree}
+\bibitem{Page93} D.~N.~Page, Average entropy of a subsystem, \emph{Phys. Rev. Lett.} \textbf{71} (1993), 1291--1294. arXiv:gr-qc/9305007.
+\bibitem{Hua14} Y.~Huang, Area law in one dimension: degenerate ground states and Renyi entanglement entropy, preprint, 2014. arXiv:1403.0327.
+\bibitem{Mal03} J.~Maldacena, Eternal black holes in anti-de~Sitter, \emph{J. High Energy Phys.} (2003), no.~4, 021. arXiv:hep-th/0106112.
+\bibitem{VJN00} G.~Vidal, D.~Jonathan and M.~A.~Nielsen, Approximate transformations and robust manipulation of bipartite pure-state entanglement, \emph{Phys. Rev. A} \textbf{62} (2000), 012304.
+\bibitem{LW14} D.~Leung and B.~Wang, Characteristics of universal embezzling families, \emph{Phys. Rev. A} \textbf{90} (2014), 042331.
+\bibitem{ZTG24} E.~Zanoni, T.~Theurer and G.~Gour, Complete characterization of entanglement embezzlement, \emph{Quantum} \textbf{8} (2024), 1368. arXiv:2303.17749.
+\bibitem{ZLC26} S.-X.~Zhang, S.~Liu and Y.-Q.~Chen, Entanglement embezzlement from diffusive hydrodynamics, preprint, 2026. arXiv:2609.26362.
+\bibitem{KOP26} M.~Karjula, T.~Ojanen, K.~P\"oyh\"onen, T.~Ala-Nissila and M.~N.~Ivaki, Universal entanglement embezzlement and divergent nonlocal magic from generic local chaotic quantum evolution, preprint, 2026. arXiv:2609.18691.
+\bibitem{AST26} S.~Aditya, P.~Sierant and X.~Turkeshi, Nonlocal magic spreading in many-body quantum dynamics: from chaotic evolution to quasi-particle picture in integrable models, preprint, 2026. arXiv:2609.20951.
+\bibitem{BNW22} P.~Boes, N.~H.~Y.~Ng and H.~Wilming, Variance of relative surprisal as single-shot quantifier, \emph{PRX Quantum} \textbf{3} (2022), 010325. arXiv:2009.08391.
+\bibitem{KL09} I.~Klich and L.~Levitov, Quantum noise as an entanglement meter, \emph{Phys. Rev. Lett.} \textbf{102} (2009), 100502.
+\bibitem{JK04} B.-Q.~Jin and V.~E.~Korepin, Quantum spin chain, Toeplitz determinants and the Fisher--Hartwig conjecture, \emph{J. Stat. Phys.} \textbf{116} (2004), 79--95.
+\bibitem{GV81} S.~W.~Graham and J.~D.~Vaaler, A class of extremal functions for the Fourier transform, \emph{Trans. Amer. Math. Soc.} \textbf{265} (1981), 283--302.
+\bibitem{DIK11} P.~Deift, A.~Its and I.~Krasovsky, Asymptotics of Toeplitz, Hankel, and Toeplitz+Hankel determinants with Fisher--Hartwig singularities, \emph{Ann. of Math. (2)} \textbf{174} (2011), 1243--1299. arXiv:0905.0443.
+\bibitem{Khi26} A.~Khintchine, Zur metrischen Theorie der diophantischen Approximationen, \emph{Math. Z.} \textbf{24} (1926), 706--714.
+\bibitem{PS14} L.~Pastur and V.~Slavin, Area law scaling for the entropy of disordered quasifree fermions, \emph{Phys. Rev. Lett.} \textbf{113} (2014), 150404. arXiv:1408.2570.
+\bibitem{QWZ06} X.-L.~Qi, Y.-S.~Wu and S.-C.~Zhang, Topological quantization of the spin Hall effect in two-dimensional paramagnetic semiconductors, \emph{Phys. Rev. B} \textbf{74} (2006), 085308. arXiv:cond-mat/0505308.
+\bibitem{Pes03} I.~Peschel, Calculation of reduced density matrices from correlation functions, \emph{J. Phys. A} \textbf{36} (2003), L205--L208.
+\bibitem{Sle78} D.~Slepian, Prolate spheroidal wave functions, Fourier analysis, and uncertainty. V: The discrete case, \emph{Bell Syst. Tech. J.} \textbf{57} (1978), 1371--1430.
+\bibitem{KRD21} S.~Karnik, J.~Romberg and M.~A.~Davenport, Improved bounds for the eigenvalues of prolate spheroidal wave functions and discrete prolate spheroidal sequences, \emph{Appl. Comput. Harmon. Anal.} \textbf{55} (2021), 97--128. arXiv:2006.00427.
+\bibitem{Car89} J.~L.~Cardy, Boundary conditions, fusion rules and the Verlinde formula, \emph{Nuclear Phys. B} \textbf{324} (1989), 581--596.
+\bibitem{CC04} P.~Calabrese and J.~Cardy, Entanglement entropy and quantum field theory, \emph{J. Stat. Mech.} (2004), P06002.
+\bibitem{CL08} P.~Calabrese and A.~Lefevre, Entanglement spectrum in one-dimensional systems, \emph{Phys. Rev. A} \textbf{78} (2008), 032329.
+\bibitem{BGPFG09} W.~S.~Bakr, J.~I.~Gillen, A.~Peng, S.~F\"olling and M.~Greiner, A quantum gas microscope for detecting single atoms in a Hubbard-regime optical lattice, \emph{Nature} \textbf{462} (2009), 74--77.
+\bibitem{BEJ19} T.~Brydges, A.~Elben, P.~Jurcevic, B.~Vermersch, C.~Maier, B.~P.~Lanyon, P.~Zoller, R.~Blatt and C.~F.~Roos, Probing R\'enyi entanglement entropy via randomized measurements, \emph{Science} \textbf{364} (2019), 260--263.
+\bibitem{MSY16} J.~Maldacena, D.~Stanford and Z.~Yang, Conformal symmetry and its breaking in two-dimensional nearly anti-de~Sitter space, \emph{Prog. Theor. Exp. Phys.} (2016), 12C104. arXiv:1606.01857.
+\bibitem{Sch24} T.~Schwartzman, The complexity of entanglement embezzlement, preprint, 2024. arXiv:2410.19051.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}}
+\toprule
+Symbol & Meaning & Section & Defined in\\
+\midrule
+\endhead
+$\xi$, $\varphi$ & shared state, target state & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:F]{(\ref*{eq:F})}\\
+$p_i$, $\mu_j$ & squared Schmidt coefficients of $\xi$ and of $\varphi$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:F]{(\ref*{eq:F})}\\
+$F(\xi)$ & best overlap; $1-F(\xi)$ is the error & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:F]{(\ref*{eq:F})}\\
+$\sigma$, $\sigma(\xi)$ & square root of the variance of the entanglement spectrum of $\xi$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:sigma]{(\ref*{eq:sigma})}\\
+$S$, $V$ & entropy of the target and variance of its levels & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:mu]{p.~\pageref*{def:mu}}\\
+$C_\varphi$ & the constant in the lower bound & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:lower]{(\ref*{eq:lower})}\\
+level & the number $-\ln p_i$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:sigma]{(\ref*{eq:sigma})}\\
+$c$ (in Section~\ref{sec:cft}) & central charge & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:cft]{Thm.~\ref*{thm:cft}}\\
+$c_T$ & heat capacity at the temperature $T$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[cor:limits]{Cor.~\ref*{cor:limits}}\\
+$E_i$, $T$, $k_B$ & energies, temperature, Boltzmann constant & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[cor:limits]{Cor.~\ref*{cor:limits}}\\
+$S_{\mathrm{BH}}$, $d$ & entropy of the black hole, dimension of the spacetime of the boundary theory & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:BH]{p.~\pageref*{def:BH}}\\
+$q_r$ & the products $p_i\mu_j$ in decreasing order & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:q]{p.~\pageref*{def:q}}\\
+$p_r$ & the $r$th largest squared Schmidt coefficient of $\xi$, zero beyond the rank & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:q]{p.~\pageref*{def:q}}\\
+$H(p)$, $\sigma_p^2$ & entropy and variance of the levels of a probability vector $p$ & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[eq:pairs]{(\ref*{eq:pairs})}\\
+$\varepsilon$, $D$ & error and difference of the entropies for two vectors $p$, $q$ & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[prop:entropy]{Prop.~\ref*{prop:entropy}}\\
+$m$, $x$ (in the proof) & square of the mean amplitude, relative difference & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[prop:entropy]{Prop.~\ref*{prop:entropy}}\\
+$k(x)$, $\Phi(s)$ & auxiliary functions in the proof & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[eq:mid]{(\ref*{eq:mid})}\\
+$y_i$ & the numbers $np_i$ for a random state & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:yi]{p.~\pageref*{def:yi}}\\
+$\xi_N$, $\sigma_N$, $Z_N$, $G_N$ & sequence of shared states, square roots of their variances, their functions $Z$ and $G$ & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[thm:crit]{Thm.~\ref*{thm:crit}}\\
+$Z(z)$ & the sum of $p_i^z$ & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[eq:Z]{(\ref*{eq:Z})}\\
+$G$, $R$, $a$, $\theta_0$, $K$ & logarithm of $Z$, rectangle, and the constants in condition (A) & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[thm:crit]{Thm.~\ref*{thm:crit}}\\
+(A), (B) & the two conditions of the criterion & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[thm:crit]{Thm.~\ref*{thm:crit}}\\
+$\Theta_N$, $\Theta$ & range of $\theta$ in condition (B) & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[thm:crit]{Thm.~\ref*{thm:crit}}\\
+$\theta_1$, $u_0$ & fixed positive numbers in condition (B) and in Lemma~\ref{lem:local} & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[thm:crit]{Thm.~\ref*{thm:crit}}\\
+$n(t)$ & number of levels that are at most $t$ & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[def:tb]{p.~\pageref*{def:tb}}\\
+$t_i$ & the levels $-\ln p_i$ & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[def:tb]{p.~\pageref*{def:tb}}\\
+$\beta$, $\nu_\beta$, $t(\beta)$ & tilting parameter, tilted distribution, its mean & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[def:tb]{p.~\pageref*{def:tb}}\\
+$E$, $E^\pm$, $I$, $J$, $\chi$ & functions in the proof of the local estimate & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[lem:local]{Lem.~\ref*{lem:local}}\\
+$c_j$, $c_*$ & levels $-\ln\mu_j$ of the target and the largest of them & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[def:cj]{p.~\pageref*{def:cj}}\\
+$n_q(s)$ & number of products $p_i\mu_j$ that are at least $e^{-s}$ & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[def:cj]{p.~\pageref*{def:cj}}\\
+$\mathcal T$, $\beta_1$ & indices of the typical levels, range of $\beta$ & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[def:T]{p.~\pageref*{def:T}}\\
+$\delta$, $\delta_r$ & difference of the $r$th levels of $q$ and $p$ & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[lem:delta]{Lem.~\ref*{lem:delta}}\\
+$\psi$, $\lambda_i$, $l_i$ & state that is copied, its squared Schmidt coefficients, $-\ln\lambda_i$ & \hyperref[sec:copies]{\S\ref*{sec:copies}} & \hyperref[def:li]{p.~\pageref*{def:li}}\\
+$N$, $v$ & number of copies, variance for one copy & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:copies]{Thm.~\ref*{thm:copies}}\\
+$z_1(z)$, $\eta(\theta)$ & sum of $\lambda_i^z$, distance of the phases from a resonance & \hyperref[sec:copies]{\S\ref*{sec:copies}} & \hyperref[eq:copyphase]{(\ref*{eq:copyphase})}\\
+$w_i$ & the weights $\lambda_i^x/z_1(x)$ & \hyperref[sec:copies]{\S\ref*{sec:copies}} & \hyperref[def:wi]{p.~\pageref*{def:wi}}\\
+$\alpha_1$, $\alpha_2$ & quotients of level differences & \hyperref[sec:copies]{\S\ref*{sec:copies}} & \hyperref[def:alpha]{p.~\pageref*{def:alpha}}\\
+$v_2$, $e_n(\varphi)$ & largest variance of a pair of qubits, smallest error with $n$ pairs & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[cor:qubits]{Cor.~\ref*{cor:qubits}}\\
+$\lambda^{(i)}$, $h_i$ (for Corollary~\ref{cor:qubits}) & weights of three pairs of qubits, $\ln(\lambda^{(i)}/(1-\lambda^{(i)}))$ & \hyperref[sec:copies]{\S\ref*{sec:copies}} & \hyperref[def:hi]{p.~\pageref*{def:hi}}\\
+$h$, $A$, $d_j$ & spacing and shift of a lattice of levels, distance of $\ln\mu_j$ from $h\mathbb Z$ & \hyperref[sec:copies]{\S\ref*{sec:copies}} & \hyperref[prop:lattice]{Prop.~\ref*{prop:lattice}}\\
+$t_m$, $n_m$, $P_m$, $\beta_m$ & levels, counting function, binomial weight and tilting parameter for two coefficients & \hyperref[sec:copies]{\S\ref*{sec:copies}} & \hyperref[def:nm]{p.~\pageref*{def:nm}}\\
+$\ell$, $k_F$, $\xi_\ell$ & length of the block, Fermi momentum, state of the chain & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:chain]{Thm.~\ref*{thm:chain}}\\
+$T_\ell$, $\nu_k$, $\varepsilon_k$ & correlation matrix of the block, its eigenvalues, single particle levels & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[def:eps]{p.~\pageref*{def:eps}}\\
+$\Psi_\ell$ & phase whose cosine vanishes at the single particle levels & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[eq:Psi]{(\ref*{eq:Psi})}\\
+$\Gamma$ & the Gamma function & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[eq:Psi]{(\ref*{eq:Psi})}\\
+$D_\ell$, $\Phi_\ell$, $b$, $\beta_0$, $\beta_1$, $w$ & Toeplitz determinant, orthogonal polynomial and parameters in the proof of Lemma~\ref{lem:gaps} & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[lem:gaps]{Lem.~\ref*{lem:gaps}}\\
+$X$, $\rho$, $B$ & range of the levels, distance from the zeros and large constant for Lemma~\ref{lem:gaps} & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[lem:gaps]{Lem.~\ref*{lem:gaps}}\\
+$C_1$, $\Theta_\ell$ & the constant of Lemma~\ref{lem:gaps} for $X=1$, range of $\theta$ for the chain & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[def:C1]{p.~\pageref*{def:C1}}\\
+$P$, $P(x,y)$, $L$, $\gamma$ & projection onto the filled modes in dimension $d$, its blocks, constants in their decay & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[def:Om]{p.~\pageref*{def:Om}}\\
+$\Omega$, $\lvert\partial\Omega\rvert$ & finite region, number of bonds across its boundary & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[def:Om]{p.~\pageref*{def:Om}}\\
+$C_P$, $Q$ & constant in Proposition~\ref{prop:gapped}, block of $P$ between $\Omega$ and its complement & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[prop:gapped]{Prop.~\ref*{prop:gapped}}\\
+$W$, $\xi_W$ & width, conformal entanglement spectrum & \hyperref[sec:cft]{\S\ref*{sec:cft}} & \hyperref[def:cfts]{p.~\pageref*{def:cfts}}\\
+$\mathcal X(s)$, $\Delta_i$, $h_j$, $A_j$ & partition function, dimensions of the boundary operators, dimensions and weights in the closed channel & \hyperref[sec:cft]{\S\ref*{sec:cft}} & \hyperref[eq:modular]{(\ref*{eq:modular})}\\
+$\Theta_W$, $\eta$ & range of $\theta$ for the conformal spectra, the quotient $\Theta_W/W$ & \hyperref[sec:cft]{\S\ref*{sec:cft}} & \hyperref[def:ThW]{p.~\pageref*{def:ThW}}\\
+$g$, $\lambda_k$ (in Section~\ref{sec:exp}) & spacing and weights of graded pairs of qubits & \hyperref[sec:exp]{\S\ref*{sec:exp}} & \hyperref[tab:pairs]{Table~\ref*{tab:pairs}}\\
+$S_\alpha$ & R\'enyi entropy with index $\alpha$ & \hyperref[sec:exp]{\S\ref*{sec:exp}} & \hyperref[def:Sa]{p.~\pageref*{def:Sa}}\\
+$\mu^{(1)}$, $\mu^{(2)}$, $\mu^{(3)}$ & targets in the computations & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[def:targets]{p.~\pageref*{def:targets}}\\
+$C$, $c'$, $\kappa$ & constants; $C$ and $c'$ may change from line to line & \hyperref[sec:crit]{\S\ref*{sec:crit}} & \hyperref[thm:crit]{Thm.~\ref*{thm:crit}}\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\end{document}
