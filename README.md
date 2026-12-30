@@ -1,5 +1,7 @@
 # Embezzlement of entanglement and the variance of the entanglement spectrum
 
+PDF: [main.pdf](main.pdf)
+
 Yitzchak Shmalo
 
 A shared entangled state can be used to create a second entangled state without communication, while it is itself returned almost unchanged. We show that the error is governed by the variance sigma^2 of the entanglement spectrum of the shared state. For a target of entropy S it is at least S^2/(8(sigma+C)^2) for every shared state, with a constant C that depends on the target. For many copies of a generic state this is known to be the exact leading order. We prove the same for a block of l sites of a free fermion chain, where the error is asymptotic to 3S^2/(8 ln l), and for the entanglement spectra of conformal field theory, where it determines the central charge. For n entangled pairs of qubits we find the smallest error to leading order. Random states and ground states of gapped chains have narrow spectra and are useless for embezzlement.
